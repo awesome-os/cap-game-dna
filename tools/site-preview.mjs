@@ -229,7 +229,7 @@ export function buildPreview(X) {
     const sw = internal ? '' : `<div class="sc-lang" role="group" aria-label="${esc(T('Language'))}"><a href="${AP}${rel}" hreflang="en" lang="en" data-lang="en"${L.zh ? '' : ' aria-current="true"'}>EN</a><span aria-hidden="true">/</span><a href="${AP}${LANGS.zh.pre}${rel}" hreflang="zh-Hant-TW" lang="zh-Hant-TW" data-lang="zh"${L.zh ? ' aria-current="true"' : ''}>繁中</a></div>\n`;
     const zhJs = L.zh ? `<script>window.SC_I18N = ${JSON.stringify(I18N.js).replace(/</g, '\\u003c')};</script>\n` : '';
     return `<!doctype html>
-<html lang="${L.code}" data-theme="dark" class="sc${internal ? ' sc-internal' : ''}">
+<html lang="${L.code}" data-theme="dark" class="sc night${internal ? ' sc-internal' : ''}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -242,10 +242,9 @@ ${internal ? '' : ANALYTICS_TAG}${head}</head>
 <body>
 <a class="sc-skip" href="#main">${T('Skip to content')}</a>
 <header class="sc-top"><div class="sc-wrap">
-<a class="sc-brand" href="${P}">${LOGO}<span>Game DNA</span></a>
-<nav class="sc-nav" aria-label="${T('Main')}">${internal ? `<a href="${P}internal/">Build records</a><a href="${P}">Showcase</a>` : `<a href="${P}elements/#gallery">${T('Elements')}</a><a href="${P}styles/">${T('Styles')}</a><a href="${P}elements/#how">${T('How it works')}</a><a href="${P}start/">${T('Start')}</a><a class="sc-bk-link" href="${P}basket/">${T('Basket')}<b data-bk-count hidden></b></a>`}</nav>
+<a class="sc-brand" href="${P}">${LOGO}<span>Game DNA</span></a><span class="nt-rule" aria-hidden="true"></span>
+<nav class="sc-nav" aria-label="${T('Main')}">${internal ? `<a href="${P}internal/">Build records</a><a href="${P}">Showcase</a>` : `<a href="${P}elements/#gallery">${T('Elements')}</a><a href="${P}styles/">${T('Styles')}</a><a href="${P}start/">${T('Start')}</a><a class="sc-bk-link" href="${P}basket/">${T('Pack')}<b data-bk-count hidden></b></a>`}</nav>
 ${sw}${internal ? '' : `<a class="sc-gh-link" href="${REPO_URL}" rel="noopener" aria-label="${T('Star Game DNA on GitHub')}">${GH_MARK}<span>${T('★ Star on GitHub')}</span></a>`}
-${internal ? '' : `<a class="sc-btn sc-btn-hot sm sc-top-cta" href="${P}dna/${CHOSEN}/">${ICON.play}<span>${T('Play a demo')}</span></a>`}
 </div></header>
 <main id="main">
 ${body}
@@ -253,7 +252,7 @@ ${body}
 <footer class="sc-foot"><div class="sc-wrap">
 <div class="sc-foot-brand">${LOGO}<span>Game DNA</span></div>
 <p>${T('Playable game elements for games you make with an AI coding agent. Original art only; not affiliated with any game company.')}</p>
-<nav class="sc-foot-links" aria-label="${T('More')}"><a href="${P}elements/#gallery">${T('All elements')}</a><a href="${P}basket/">${T('Basket')}</a><a href="${P}styles/">${T('Art styles')}</a><a href="${P}start/">${T('Start in 5 minutes')}</a><a href="${P}tests/">${T('How we test')}</a><a href="${P}blog/how-game-dna-works/">${T('How Game DNA works (blog)')}</a><a href="${P}about/">${T('About &amp; credits')}</a></nav>
+<nav class="sc-foot-links" aria-label="${T('More')}"><a href="${P}elements/#gallery">${T('All elements')}</a><a href="${P}basket/">${T('Pack')}</a><a href="${P}styles/">${T('Art styles')}</a><a href="${P}start/">${T('Start in 5 minutes')}</a><a href="${P}tests/">${T('How we test')}</a><a href="${P}blog/how-game-dna-works/">${T('How Game DNA works (blog)')}</a><a href="${P}about/">${T('About &amp; credits')}</a></nav>
 <nav class="sc-foot-links sc-foot-gh" aria-label="GitHub"><a href="${REPO_URL}" rel="noopener">${GH_MARK}GitHub</a><a href="${ISSUE_REQUEST}" rel="noopener">${T('Request an element')}</a><a href="${ISSUE_BROKE}" rel="noopener">${T('Report a problem')}</a></nav>
 </div></footer>
 ${scripts.map(x => `<script src="${x.replace('@', AP)}"></script>`).join('\n')}${scripts.length ? '\n' : ''}${zhJs}<script src="${AP}assets/showcase.js"></script>
@@ -263,6 +262,11 @@ ${scripts.map(x => `<script src="${x.replace('@', AP)}"></script>`).join('\n')}$
   }
 
   // ---------- shared pieces
+  // the lantern road (home page): stop number of a showcase category, and a still of the road behind a page title
+  const STOP_FAMS = Object.keys(SFAM_NAME).filter(k => E.some(e => e.sfam === k));
+  const stopNum = k => String(STOP_FAMS.indexOf(k) + 1).padStart(2, '0');
+  const STOP_ALT = Object.fromEntries(STOP_FAMS.map(k => { const f = path.join(ROOT, 'tools', 'showcase', 'quest2', 'stops', k + '.json'); return [k, fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, 'utf8')).copy || {}) : {}]; }));
+  const roadStill = (P, name, alt) => `<img class="nt-still" src="${A(P)}assets/q2/stills/${name}.webp" width="1440" height="810" alt="${esc(alt || '')}" decoding="async">`;
   const thumb = (e, P, extra = '') => `<div class="sc-thumb${e.hd ? ' hd' : ' px'}" ${stripAttrs(e, A(P) + '../')}${extra}><div class="frame"></div></div>`;
   const AI_DEMO = aiArtDemos(ROOT, E.map(e => e.id));
   const aiArt = e => !!(e.pack || AI_DEMO[e.id]);
@@ -360,7 +364,7 @@ ${inner}
     const rowA = featured.filter((_, i) => i % 2 === 0), rowB = featured.filter((_, i) => i % 2 === 1);
     const cats = Object.entries(SFAM_NAME).filter(([k]) => E.some(e => e.sfam === k)).map(([k, name]) => [k, { name }]);
     const chips = `<div class="sc-chips" role="toolbar" aria-label="${T('Filter elements')}"><button type="button" class="sc-chip" data-filter="feat" aria-pressed="true">${T('Featured')}</button><button type="button" class="sc-chip" data-filter="all" aria-pressed="false">${T('All')}</button>` +
-      cats.map(([k, f]) => `<button type="button" class="sc-chip" data-filter="${k}" data-fam="${k}" aria-pressed="false"><i></i>${esc(T(f.name))}</button>`).join('') + '</div>';
+      cats.map(([k, f]) => `<button type="button" class="sc-chip" data-filter="${k}" data-fam="${k}" data-num="${stopNum(k)}" aria-pressed="false"><i></i>${esc(T(f.name))}</button>`).join('') + '</div>';
     // what you get: the chosen element as the worked example
     const cp = plain(defaultPrompt[chosen.id] || '');
     const typed = opening(cp, 40).split('\n').filter(l => l.trim()).slice(0, 9).join('\n');
@@ -391,49 +395,29 @@ pops.spawn(<span class="s">'imp'</span>, <span class="n">47</span>, <span class=
 <div class="sc-kit-helix" aria-hidden="true">${helixStatic(els.map(e => e.sfam), 520, 64)}</div>
 <div class="sc-kit-out">
 <div class="sc-term sc-kit-prompt"><div class="sc-term-bar"><i></i><i></i><i></i><span>COMBO.md · ${lines(k.md)} lines</span></div><pre>${esc(excerpt)}</pre></div>
-<div class="sc-kit-side"><p class="sc-big">${T('{n} elements → <b>1 prompt</b>', { n: els.length })}</p><p class="sc-muted">${k.starter ? T('The basket checks that they fit together, orders them, and writes one prompt plus a zip of the module files, starting from a ready-made game.') : T('The basket checks that they fit together, orders them, and writes one prompt plus a zip of the module files.')}</p>
-<div class="sc-btns"><a class="sc-btn sc-btn-hot" href="${P}basket/#${basketHash(k.ids, k.starter)}">${ICON.plus}${T('Open in the basket')}</a><button type="button" class="sc-btn" data-copy-url="${L.zh ? A(P) : P}combos/${k.slug}.md" data-label="${T('Combined prompt')}">${ICON.copy}${T('Copy the prompt')}</button></div></div>
+<div class="sc-kit-side"><p class="sc-big">${T('{n} elements → <b>1 prompt</b>', { n: els.length })}</p><p class="sc-muted">${k.starter ? T('The pack checks that they fit together, orders them, and writes one prompt plus a zip of the module files, starting from a ready-made game.') : T('The pack checks that they fit together, orders them, and writes one prompt plus a zip of the module files.')}</p>
+<div class="sc-btns"><a class="sc-btn sc-btn-hot" href="${P}basket/#${basketHash(k.ids, k.starter)}">${ICON.plus}${T('Open in the pack')}</a><button type="button" class="sc-btn" data-copy-url="${L.zh ? A(P) : P}combos/${k.slug}.md" data-label="${T('Combined prompt')}">${ICON.copy}${T('Copy the prompt')}</button></div></div>
 </div>
 </div>`;
     }).join('');
 
-    const body = `<section class="sc-hero" data-hero='${esc(JSON.stringify(hero))}' style="--glow:var(--fam-${h0.fam})">
-<div class="sc-aurora" aria-hidden="true"></div>
-<div class="sc-wrap sc-hero-grid">
-<div class="sc-hero-copy">
-<p class="sc-eyebrow">${T('For games you build with an AI coding agent')}</p>
-<h1>${T('Drop game feel into <span class="sc-grad">your own game.</span>')}</h1>
-<p class="sc-lede">${T('Game DNA is a library of 100+ playable game elements: hit effects, battle systems, lights, menus, 3D scenes. Play one, copy its prompt, and your coding agent adds it to your browser game.')}</p>
-<div class="sc-btns"><a class="sc-btn sc-btn-hot lg" href="${elHref(chosen.id, P)}">${ICON.play}${T('Play a demo')}</a><a class="sc-btn lg ghost" href="#gallery">${T('See all elements')} ${ARROW}</a><a class="sc-btn lg ghost" href="${REPO_URL}" rel="noopener">${GH_MARK}${T('View on GitHub')}</a></div>
-</div>
-<div class="sc-hero-stage">
-<div class="sc-screen"><div class="sc-loop on" style="background-image:url('${A(P)}../assets/hero/${h0.id}-poster.webp')"></div><div class="sc-loop"></div><div class="sc-scan" aria-hidden="true"></div></div>
-<div class="sc-hero-cap"><span class="sc-hero-dot" data-fam="${h0.fam}"></span><span class="sc-hero-txt"><a class="sc-hero-name" href="${h0.href}">${esc(h0.name)}</a><span class="sc-hero-line">${esc(h0.line)}</span></span><a class="sc-btn sm" href="${h0.href}">${h0.play ? T('Play') : T('Open')} ${ARROW}</a></div>
-<div class="sc-hero-dots">${hero.map((h, i) => `<button type="button" data-fam="${h.fam}" aria-label="${T('Show {name}', { name: esc(h.name) })}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>
-</div>
-</div>
-</section>
-<section class="sc-sec sc-tight sc-promo" id="video"><div class="sc-wrap">
-<p class="sc-eyebrow">${T('Watch the 30-second tour')}</p>
-<div class="sc-promo-frame"><video controls muted playsinline preload="metadata" poster="${A(P)}media/promo-poster.jpg" aria-label="${T('Game DNA promo video (35 seconds)')}"><source src="${A(P)}media/promo.mp4" type="video/mp4"><a href="${A(P)}media/promo.mp4">${T('Download the promo video (MP4)')}</a></video></div>
-</div></section>
-<section class="sc-wall" aria-label="${T('What Game DNA can make')}">${marq(rowA, false)}${marq(rowB, true)}</section>
-<section class="sc-sec" id="what"><div class="sc-wrap">
-<p class="sc-eyebrow">${T('What you get with every element')}</p>
-<h2>${T('See it. Copy it. <span class="sc-grad">Your agent builds it in.</span>')}</h2>
-${get}
+    const body = `<section class="nt-band" aria-labelledby="nt-h">
+${roadStill(P, 'end', T('A round stone beacon tower at the end of the road, its great lantern lit against an evening sky.'))}
+<div class="sc-wrap">
+<p class="nt-kicker"><a href="${P}">← ${T('The lantern road')}</a><i></i><span>${T('{n} elements', { n: E.length })}</span><span>${T('{n} stops', { n: STOP_FAMS.length })}</span></p>
+<h1 id="nt-h">${T('All <em>elements</em>')}</h1>
+<p class="sc-lede">${T('Hover a card to watch it move. <b>Add-ons</b> go into any game; <b>starter games</b> are complete little games built on a system, ready to extend.')}</p>
+<div class="nt-search" role="search"><input type="search" inputmode="search" placeholder="${T('Search all {n} elements', { n: E.length })}" aria-label="${T('Search elements')}" autocomplete="off" spellcheck="false"><output data-tpl="${T('{n} of {total}')}" aria-live="polite"></output><kbd aria-hidden="true">/</kbd></div>
 </div></section>
 <section class="sc-sec" id="gallery"><div class="sc-wrap">
-<p class="sc-eyebrow">${T('The library')}</p>
-<h2>${T('Pick an element')}</h2>
-<p class="sc-sub">${T('Hover a card to watch it move. <b>Add-ons</b> go into any game; <b>starter games</b> are complete little games built on a system, ready to extend.')}</p>
 ${chips}
+<p class="nt-none" hidden>${T('No element matches.')}</p>
 <div class="sc-grid" id="sc-grid">${E.map(e => card(e, P)).join('\n')}</div>
 </div></section>
 <section class="sc-sec sc-combine" id="combine"><div class="sc-wrap">
 <p class="sc-eyebrow">${T('Combine them')}</p>
 <h2>${T('Many elements, <span class="sc-grad">one prompt.</span>')}</h2>
-<p class="sc-sub">${T('Put elements in the basket and it writes one prompt that adds them all in the right order. Start from a kit:')}</p>
+<p class="sc-sub">${T('Put elements in the pack and it writes one prompt that adds them all in the right order. Start from a kit:')}</p>
 ${kitTabs}
 ${kitPanels}
 </div></section>
@@ -442,12 +426,22 @@ ${kitPanels}
 <h2>${T('Three steps')}</h2>
 <ol class="sc-how">
 <li class="rv"><span class="sc-how-no">1</span><h3>${T('Play and pick')}</h3><p>${T('Try the demos. Change the settings until it feels right; the prompt follows your values.')}</p></li>
-<li class="rv"><span class="sc-how-no">2</span><h3>${T('Hand it to your agent')}</h3><p>${T('Copy the prompt and give your agent the module file and its README. For several elements, use the basket.')}</p></li>
+<li class="rv"><span class="sc-how-no">2</span><h3>${T('Hand it to your agent')}</h3><p>${T('Copy the prompt and give your agent the module file and its README. For several elements, use the pack.')}</p></li>
 <li class="rv"><span class="sc-how-no">3</span><h3>${T('Play your game')}</h3><p>${T("The agent wires the element to your game's own events. Each prompt ends with checks it can run, and every prompt has been tried by a fresh agent on a game it had never seen.")}</p></li>
 </ol>
 <p class="sc-sub"><a href="${P}start/">${T('Start in 5 minutes')}</a> · <a href="${P}tests/">${T('How we test')}</a>${T(": every element's review score and its runs on unseen games, failures included.")} · <a href="${P}blog/how-game-dna-works/">${T('How Game DNA works')}</a>${T(': what an element is, how it is tested, and what went wrong on the way.')}</p>
 <div class="sc-cta rv"><div><h3>${T('Start with one')}</h3><p class="sc-muted">${esc(chosen.name)}: ${esc(L.zh ? pitch(chosen) : pitch(chosen).toLowerCase())}</p></div><a class="sc-btn sc-btn-hot lg" href="${elHref(chosen.id, P)}">${ICON.play}${T('Play the demo')}</a></div>
-</div></section>`;
+</div></section>
+<section class="sc-sec" id="what"><div class="sc-wrap">
+<p class="sc-eyebrow">${T('What you get with every element')}</p>
+<h2>${T('See it. Copy it. <span class="sc-grad">Your agent builds it in.</span>')}</h2>
+${get}
+</div></section>
+<section class="sc-sec sc-tight sc-promo" id="video"><div class="sc-wrap">
+<p class="sc-eyebrow">${T('Watch the 30-second tour')}</p>
+<div class="sc-promo-frame"><video controls muted playsinline preload="metadata" poster="${A(P)}media/promo-poster.jpg" aria-label="${T('Game DNA promo video (35 seconds)')}"><source src="${A(P)}media/promo.mp4" type="video/mp4"><a href="${A(P)}media/promo.mp4">${T('Download the promo video (MP4)')}</a></video></div>
+</div></section>
+<section class="sc-wall" aria-label="${T('What Game DNA can make')}">${marq(rowA, false)}${marq(rowB, true)}</section>`;
     const CB = CANON_BASE + L.pre, hd = T(HOME_DESC), lang = L.zh ? { inLanguage: L.code } : {};
     const homeLd = [
       { ...WEBSITE_REF, description: hd, inLanguage: L.code, publisher: AUTHOR },
@@ -489,20 +483,20 @@ ${kitPanels}
       const r = Core.run(BASKET_DATA, { ids: t.ids, starter: st, checkOnly: true });
       if (r.errors) { console.warn(`preview: try-with ${t.ids.join('+')} has ${r.errors} errors; skipped`); return ''; }
       return `<article class="sc-try rv"><div class="sc-try-els">${els.map((o, j) => `${j ? '<span class="sc-plus" aria-hidden="true">+</span>' : ''}<a href="${elHref(o.id, P)}" class="sc-try-el${o.id === id ? ' me' : ''}" data-fam="${o.sfam}">${thumb(o, P, ' data-auto')}<span>${esc(o.name)}</span></a>`).join('')}</div>
-<div class="sc-try-txt"><h3>${esc(t.name)}</h3><p>${esc(TRY_WITH[id] ? T(t.line) : t.line)}</p><a class="sc-btn sm" href="${P}basket/#${basketHash(t.ids, st)}">${ICON.plus}${T('Open in the basket')}</a></div></article>`;
+<div class="sc-try-txt"><h3>${esc(t.name)}</h3><p>${esc(TRY_WITH[id] ? T(t.line) : t.line)}</p><a class="sc-btn sm" href="${P}basket/#${basketHash(t.ids, st)}">${ICON.plus}${T('Open in the pack')}</a></div></article>`;
     }).join('');
     const pairs = e.goodWith.slice(0, 6).map(g => card(BY[g.id], P)).join('\n');
     const zfits = L.zh && zhOf(e, 'fits');
     const fits = zfits ? zfits.map(f => `<span class="sc-fit">${esc(f)}</span>`).join('') : J.fits.map(f => `<span class="sc-fit"${L.zh ? ' lang="en"' : ''}>${esc(plain(f).replace(CODE_RE, ''))}</span>`).join('') + (L.zh && J.fits.length ? TBD : '');
     const zsub = L.zh && zhOf(e, 'subtitle'), zone = L.zh && zhOf(e, 'oneLiner');
     const modName = path.basename(e.mod.file || 'module.js');
-    const body = `<section class="sc-el-top" data-fam="${e.sfam}" style="--glow:var(--fam-${e.sfam})">
-<div class="sc-aurora" aria-hidden="true"></div>
+    const body = `<section class="sc-el-top" data-fam="${e.sfam}">
+${roadStill(P, 'stop' + STOP_FAMS.indexOf(e.sfam), (STOP_ALT[e.sfam][L.zh ? 'zh' : 'en'] || {}).alt)}
 <div class="sc-wrap">
-<nav class="sc-crumbs" aria-label="${T('Breadcrumb')}"><a href="${P}">Game DNA</a><span>/</span><a href="${P}elements/#gallery">${esc(T(SFAM_NAME[e.sfam]))}</a>${aiArt(e) ? `<span class="sc-el-tag" title="${T('Some pictures in this demo were made with an AI image generator (see below the demo)')}">${T('✦ AI art')}</span>` : ''}</nav>
+<nav class="sc-crumbs nt-kicker" aria-label="${T('Breadcrumb')}"><a class="nt-stop" href="${P}#stop-${e.sfam}">${T('<span>Stop</span><b>{num} / {n}</b>', { num: stopNum(e.sfam), n: STOP_FAMS.length })}</a><i></i><a href="${P}elements/?filter=${e.sfam}#gallery">${esc(T(SFAM_NAME[e.sfam]))}</a>${aiArt(e) ? `<span class="sc-el-tag" title="${T('Some pictures in this demo were made with an AI image generator (see below the demo)')}">${T('✦ AI art')}</span>` : ''}</nav>
 <div class="sc-el-head">
-<div><h1>${esc(e.name)}</h1>${zsub ? `<p class="sc-el-sub">${esc(zsub)}</p>` : ''}<p class="sc-lede">${L.zh ? (zone ? esc(zone) : `<span lang="en">${esc(pitchEn(e))}</span> ${TBD}`) : esc(pitch(e))} ${e.kind === 'system' ? T('A complete starter game you can extend.') : T('An add-on for any game.')}</p>${altsOf(e).map(a => `<p class="sc-el-alt">${T('Alternative:')} <a href="${elHref(a, P)}">${esc(BY[a].name)}</a> <span>${T('(the same job done another way; pick one)')}</span></p>`).join('')}</div>
-<div class="sc-btns"><button type="button" class="sc-btn sc-btn-hot" data-copy-url="${pm}" data-label="${T('Prompt')}">${ICON.copy}${T('Copy prompt')}</button><button type="button" class="sc-btn" data-sc-add="${id}"${e.requires.length ? ` data-req="${e.requires.join(',')}"` : ''}>${ICON.plus}<span class="lab">${T('Add to basket')}</span></button></div>
+<div><h1${L.zh ? ' lang="en"' : ''}>${esc(e.name)}</h1>${zsub ? `<p class="sc-el-sub">${esc(zsub)}</p>` : ''}<p class="sc-lede">${L.zh ? (zone ? esc(zone) : `<span lang="en">${esc(pitchEn(e))}</span> ${TBD}`) : esc(pitch(e))}${L.zh && zone ? '' : ' '}${e.kind === 'system' ? T('A complete starter game you can extend.') : T('An add-on for any game.')}</p>${altsOf(e).map(a => `<p class="sc-el-alt">${T('Alternative:')} <a href="${elHref(a, P)}">${esc(BY[a].name)}</a> <span>${T('(the same job done another way; pick one)')}</span></p>`).join('')}</div>
+<div class="sc-btns"><button type="button" class="sc-btn sc-btn-hot" data-copy-url="${pm}" data-label="${T('Prompt')}">${ICON.copy}${T('Copy prompt')}</button><button type="button" class="sc-btn" data-sc-add="${id}"${e.requires.length ? ` data-req="${e.requires.join(',')}"` : ''}>${ICON.plus}<span class="lab">${T('Add to pack')}</span></button></div>
 </div>
 <div class="sc-demo">
 <div class="sc-demo-bar"><span class="sc-live"><i></i>${T('Live demo')}</span><span class="sc-demo-tip">${esc(T(DEMO_TIPS[id] || DEMO_TIP_DEFAULT[e.kind]))}</span>${DEMO_SOUND[id] ? `<button type="button" class="sc-btn sm sc-sound" data-sound="${DEMO_SOUND[id]}" aria-pressed="false">${ICON.play}<span class="lab">${T('Turn sound on')}</span></button>` : ''}<button type="button" class="sc-demo-open" data-fullscreen>${T('Full screen')} ${ARROW}</button></div>
@@ -515,7 +509,7 @@ ${aiArt(e) ? `<p class="sc-el-gen" id="ai-art"><b>${T('✦ AI art')}</b> ${e.pac
 <p class="sc-eyebrow">${T('What it does')}</p>
 <p class="sc-what">${fld(e, 'does', whatOf(e))}</p>
 <div class="sc-fits"><span class="sc-fits-lab">${T('Made for')}</span>${fits}</div>
-${(() => { const r = runsOf(e), v = reviewOf(e); return r.n || v ? `<p class="sc-muted sc-tested"><a href="${P}tests/#${id}">${T('Tested:')} ${r.n ? T('{p}/{n} runs on unseen games passed', { p: r.p, n: r.n }) : T('runs on unseen games pending')}${v ? ` · ${T('visual review')} ${esc(v.score)}${v.pass ? '' : ` ${T('(below the bar)')}`}` : ''}</a></p>` : ''; })()}${L.zh && zhOf(e, 'status') ? `\n<p class="sc-muted sc-tested">${esc(zhOf(e, 'status'))}</p>` : ''}
+${(() => { const r = runsOf(e), v = reviewOf(e); return r.n || v ? `<p class="sc-muted sc-tested"><a href="${P}tests/#${id}">${T('Tested:')} ${r.n ? T('{p}/{n} runs on unseen games passed', { p: r.p, n: r.n }) : T('runs on unseen games pending')}${v ? ` · ${T('visual review')} ${esc(v.score)}${v.pass ? '' : ` ${T('(below the bar)')}`}` : ''}</a></p>` : ''; })()}
 </div></section>
 ${moments ? `<section class="sc-sec" id="moments"><div class="sc-wrap">
 <p class="sc-eyebrow">${T('Moments')}</p>
@@ -570,14 +564,14 @@ ${pairs ? `<h3 class="sc-h3">${T('Also pairs well with')}</h3><div class="sc-gri
       cats.map(([k, f]) => `<button type="button" class="sc-chip" data-pfilter="${k}" data-fam="${k}" aria-pressed="false"><i></i>${esc(T(f.name))}</button>`).join('') + '</div>';
     const styleOpts = S.map(st => `<option value="${st.slug}">${esc(st.name)}</option>`).join('');
     const body = `<section class="sc-sec sc-tight sc-bk-top"><div class="sc-wrap">
-<p class="sc-eyebrow">${T('Basket')}</p>
+<p class="sc-eyebrow">${T('Pack')}</p>
 <h1 class="sc-h1-sm">${T('Many elements, one prompt')}</h1>
-<p class="sc-sub">${T('Add elements. The basket checks that they fit together, puts them in the right order and writes one prompt for your agent, plus a zip with every module file.')}</p>
+<p class="sc-sub">${T('Add elements. The pack checks that they fit together, puts them in the right order and writes one prompt for your agent, plus a zip with every module file.')}</p>
 ${L.zh ? '<p class="sc-muted sc-prompt-lang">prompt 以英文寫給 agent，直接貼上即可。</p>\n' : ''}<div class="sc-bk" id="sc-basket">
 <div class="sc-bk-main">
 <div class="sc-bk-panel">
-<div class="sc-bk-head"><h2>${T('In your basket')}</h2><button type="button" class="sc-btn sm ghost" id="bk-clear">${T('Clear')}</button></div>
-<div id="bk-tray" class="sc-bk-tray"><p class="sc-muted" id="bk-empty">${T('Nothing yet. Add elements from the list, or start from a kit on the home page.')}</p></div>
+<div class="sc-bk-head"><h2>${T('In your pack')}</h2><button type="button" class="sc-btn sm ghost" id="bk-clear">${T('Clear')}</button></div>
+<div id="bk-tray" class="sc-bk-tray"><p class="sc-muted" id="bk-empty">${T('Nothing yet. Add elements from the list, or start from a kit on the element list page.')}</p></div>
 <div class="sc-bk-helix" id="bk-helix" aria-hidden="true"></div>
 <p class="sc-bk-check" id="bk-check" role="status"></p>
 <label class="sc-bk-opt" id="bk-starter-row" hidden><input type="checkbox" id="bk-starter"> <span>${T('Start from the ready-made <b id="bk-starter-name"></b> game')}</span></label>
@@ -590,7 +584,7 @@ ${L.zh ? '<p class="sc-muted sc-prompt-lang">prompt 以英文寫給 agent，直�
 </div>
 </div></section>
 <script>window.SC_EL = ${JSON.stringify(EL).replace(/</g, '\\u003c')};</script>`;
-    write(L.pre + 'basket/index.html', shell({ rel: 'basket/', title: T('Basket · Game DNA'), desc: T('Combine Game DNA elements into one prompt for your coding agent.'), body,
+    write(L.pre + 'basket/index.html', shell({ rel: 'basket/', title: T('Pack · Game DNA'), desc: T('Combine Game DNA elements into one prompt for your coding agent.'), body,
       scripts: ['@../assets/combine-core.js', '@../assets/basket-data.js', '@../assets/zip.js'] }));
   }
 
@@ -604,12 +598,12 @@ ${L.zh ? '<p class="sc-muted sc-prompt-lang">prompt 以英文寫給 agent，直�
     const cards = S.map((st, i) => `<article class="sc-style rv" style="--i:${i % 3}">
 <div class="sc-style-vis"><img src="${A(P)}../${st.shotA.replace(/^site\//, '')}" alt="${T('{name}: a tactics scene', { name: esc(st.name) })}" loading="lazy"${st.pixel ? ' class="px"' : ''}><img class="b" src="${A(P)}../${st.shot.replace(/^site\//, '')}" alt="" loading="lazy"${st.pixel ? ' class="px b"' : ''}></div>
 <div class="sc-style-body"><h3>${esc(st.name)}</h3><p${L.zh ? ' lang="en"' : ''}>${esc(short(st.essence))}</p>
-<div class="sc-btns"><button type="button" class="sc-btn sm" data-copy-url="${L.zh ? A(P) + 'styles/' : ''}${st.slug}.md" data-label="${T('Style prompt')}">${ICON.copy}${T('Copy style prompt')}</button><button type="button" class="sc-btn sm ghost" data-sc-style="${st.slug}" data-name="${esc(st.name)}">${T('Use in basket')}</button></div></div>
+<div class="sc-btns"><button type="button" class="sc-btn sm" data-copy-url="${L.zh ? A(P) + 'styles/' : ''}${st.slug}.md" data-label="${T('Style prompt')}">${ICON.copy}${T('Copy style prompt')}</button><button type="button" class="sc-btn sm ghost" data-sc-style="${st.slug}" data-name="${esc(st.name)}">${T('Use in pack')}</button></div></div>
 </article>`).join('');
     const body = `<section class="sc-sec sc-tight"><div class="sc-wrap">
 <p class="sc-eyebrow">${T('Art styles')}</p>
 <h1 class="sc-h1-sm">${T('{n} looks, one set of elements', { n: S.length })}</h1>
-<p class="sc-sub">${T('Elements that draw their own windows, numbers and ranges can take any of these looks. Hover a style to see a second scene. Copy its style prompt, or set it in the basket and the combined prompt starts with it.')}</p>
+<p class="sc-sub">${T('Elements that draw their own windows, numbers and ranges can take any of these looks. Hover a style to see a second scene. Copy its style prompt, or set it in the pack and the combined prompt starts with it.')}</p>
 <div class="sc-styles">${cards}</div>
 </div></section>`;
     write(L.pre + 'styles/index.html', shell({ rel: 'styles/', title: T('Art styles · Game DNA'), desc: T('{n} original art styles for Game DNA elements.', { n: S.length }), body }));
@@ -624,11 +618,11 @@ ${L.zh ? '<p class="sc-muted sc-prompt-lang">prompt 以英文寫給 agent，直�
 <p class="sc-eyebrow">${T('About')}</p>
 <h1 class="sc-h1-sm">${T('About Game DNA')}</h1>
 <div class="sc-about-grid">
-<article><h2>${T('What it is')}</h2><p>${T('A library of game elements for people who make browser games with an AI coding agent. Each element is a demo you can play, a module file that does the hard part, and a prompt that tells your agent how to connect it to a game it has never seen. Elements combine: the basket turns several into one prompt.')}</p></article>
+<article><h2>${T('What it is')}</h2><p>${T('A library of game elements for people who make browser games with an AI coding agent. Each element is a demo you can play, a module file that does the hard part, and a prompt that tells your agent how to connect it to a game it has never seen. Elements combine: the pack turns several into one prompt.')}</p></article>
 <article><h2>${T('How we test the prompts')}</h2><p>${T('Before an element goes up, a fresh coding agent gets only a game it has never seen, the module and the prompt, and an independent reviewer plays the result. Each element\'s demo is also reviewed for how it looks and feels.')}</p></article>
 <article id="credits"><h2>${T('Art')}</h2><p>${T('All art is original. Most of it is drawn in code. Some demo art (painted scenes, portraits, UI frames, card art, some HD sprites and backgrounds) was made with an AI image generator; the game code, the pixel art drawn in code and the prompts are our own. Elements whose demo shows such pictures are marked ✦ AI art. Each picture was made once, checked against resemblance to existing games, characters or brands, and its prompt and generation record are kept with the project. The modules themselves never call a generator.')}</p></article>
-<article><h2>${T('Licences')}</h2><ul><li>${T('Code (modules, demos, starter games, this site): MIT, see the LICENSE file that ships with the code.')}</li><li>${T('Style descriptions follow the structure of <a href="https://github.com/lemomo-ai/lemo-opuscar" rel="noopener"><i>lemo-opuscar</i></a> by lemomo-ai, adapted (rewritten for game art styles) under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.')}</li><li>${T('3D elements use three.js 0.149.0 (MIT), bundled with them.')}</li><li>${T('Fonts: Inter and JetBrains Mono (SIL Open Font License 1.1), served from this site; no font requests go to third parties.')}</li></ul></article>
-<article id="privacy"><h2>${T('Privacy')}</h2><p>${T('No cookies, no sign-up, no ads. To learn which elements are useful, the site counts page views (Cloudflare Web Analytics and GoatCounter, both cookieless) and three actions: copying a prompt, downloading a zip or module, and adding an element to the basket. Each action is sent as its name and the element or kit id only; nothing about you is stored. The basket lives in your own browser.')}</p></article>
+<article><h2>${T('Licences')}</h2><ul><li>${T('Code (modules, demos, starter games, this site): MIT, see the LICENSE file that ships with the code.')}</li><li>${T('Style descriptions follow the structure of <a href="https://github.com/lemomo-ai/lemo-opuscar" rel="noopener"><i>lemo-opuscar</i></a> by lemomo-ai, adapted (rewritten for game art styles) under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.')}</li><li>${T('3D elements use three.js 0.149.0 (MIT), bundled with them.')}</li><li>${T('Fonts: Inter, JetBrains Mono, Fraunces and Noto Serif TC (SIL Open Font License 1.1), served from this site; no font requests go to third parties.')}</li></ul></article>
+<article id="privacy"><h2>${T('Privacy')}</h2><p>${T('No cookies, no sign-up, no ads. To learn which elements are useful, the site counts page views (Cloudflare Web Analytics and GoatCounter, both cookieless) and three actions: copying a prompt, downloading a zip or module, and adding an element to the pack. Each action is sent as its name and the element or kit id only; nothing about you is stored. The pack lives in your own browser.')}</p></article>
 <article><h2>${T('Not affiliated')}</h2><p>${T('Game DNA is not affiliated with, endorsed by or connected to any game company. Element names are plain descriptions of common game mechanics.')}</p></article>
 </div>
 <div class="sc-cta rv"><div><h3>${T('Try one')}</h3><p class="sc-muted">${T('Every element has a demo you can play right now.')}</p></div><a class="sc-btn sc-btn-hot lg" href="${P}elements/#gallery">${ICON.play}${T('Browse the elements')}</a></div>
@@ -679,7 +673,7 @@ ${L.zh ? '<p class="sc-muted sc-prompt-lang">prompt 以英文寫給 agent，直�
 </ol>
 <div class="sc-about-grid">
 <article><h2>${T('4. What to check')}</h2><ul><li>${T('Play your game: the element shows up where the demo showed it.')}</li><li>${T('Your game still plays to the end; nothing else changed.')}</li><li>${T('No errors in the browser console.')}</li><li>${T('Try a phone-sized window if your game runs on phones.')}</li><li>${T('Ask your agent to run the checks at the end of the prompt.')}</li></ul></article>
-<article><h2>${T('Several at once')}</h2><p>${T('Add elements to the <a href="{basket}">basket</a>. It checks that they fit together, puts them in order and writes one prompt plus a zip of the module files. You can also start from a ready-made game or pick an <a href="{styles}">art style</a>.', { basket: P + 'basket/', styles: P + 'styles/' })}</p></article>
+<article><h2>${T('Several at once')}</h2><p>${T('Add elements to the <a href="{basket}">pack</a>. It checks that they fit together, puts them in order and writes one prompt plus a zip of the module files. You can also start from a ready-made game or pick an <a href="{styles}">art style</a>.', { basket: P + 'basket/', styles: P + 'styles/' })}</p></article>
 </div>
 <h2 style="margin-top:40px">${T('Good first picks')}</h2>
 <div class="sc-grid sc-grid-sm">${picks}</div>

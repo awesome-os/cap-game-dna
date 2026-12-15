@@ -62,7 +62,9 @@ def demo_pages():
 
 
 EXT, FAILED, CONSOLE, PAGEERR, VISITED, VIS = [], [], [], [], [], []
-VISRX = re.compile(r'gpt-|sol-high|coldtests?|cold[ -]tests?|judge-|\bjudge\b|\bcritics?\b|strict critic|image_gen|codex', re.I)
+# internal wording that must not be visible. Not hits: the element named Beat judge ("beat judge", "beat-judge", its "input judge"),
+# and Codex inside the list of coding agents a visitor may use ("Claude Code, Codex, Cursor").
+VISRX = re.compile(r'gpt-|sol-high|coldtests?|cold[ -]tests?|judge-|(?<!beat )(?<!beat-)(?<!input )\bjudge\b|\bcritics?\b|strict critic|image_gen|(?<!Claude Code, )(?<!Claude Code、)codex', re.I)
 
 
 async def visit(browser, url, width):

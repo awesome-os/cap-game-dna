@@ -11,7 +11,7 @@
     "side-scrolling platformer / action (caves, night levels, glowing projectiles)",
     "tactics or turn-based maps at night (lit units, lamp posts)",
     "shmups and twin-stick games (bullets that light the arena)",
-    "any 2D canvas game, pixel or HD, with the I-08 post pipeline"
+    "any 2D canvas game, pixel or HD, with I-08"
   ],
   "notFor": [
     "games already drawn with WebGL or a 3D engine (use their own lighting)",

@@ -2,43 +2,43 @@
  "note": "zh-TW translation coverage, written by tools/site-preview.mjs; missing strings fall back to English (warning, never an error)",
  "pages": {
   "home": {
-   "needed": 105,
-   "translated": 105,
+   "needed": 103,
+   "translated": 103,
    "missing": []
   },
   "element": {
-   "needed": 104,
-   "translated": 104,
+   "needed": 103,
+   "translated": 103,
    "missing": []
   },
   "basket": {
-   "needed": 53,
-   "translated": 53,
+   "needed": 51,
+   "translated": 51,
    "missing": []
   },
   "styles": {
-   "needed": 30,
-   "translated": 30,
+   "needed": 28,
+   "translated": 28,
    "missing": []
   },
   "about": {
-   "needed": 44,
-   "translated": 44,
+   "needed": 42,
+   "translated": 42,
    "missing": []
   },
   "tests": {
-   "needed": 37,
-   "translated": 37,
+   "needed": 35,
+   "translated": 35,
    "missing": []
   },
   "start": {
-   "needed": 45,
-   "translated": 45,
+   "needed": 43,
+   "translated": 43,
    "missing": []
   },
   "blog": {
-   "needed": 32,
-   "translated": 32,
+   "needed": 31,
+   "translated": 31,
    "missing": []
   }
  },

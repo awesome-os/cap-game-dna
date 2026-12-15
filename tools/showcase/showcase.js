@@ -21,7 +21,7 @@
   var toastEl;
   function toast(msg) {
     if (!toastEl) { toastEl = document.createElement('div'); toastEl.setAttribute('role', 'status');
-      toastEl.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;transition:all .3s;z-index:90;padding:12px 18px;border-radius:999px;background:#f3f3f6;color:#08090d;font:600 14px/1 Inter,system-ui,sans-serif;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);max-width:calc(100vw - 32px)';
+      toastEl.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;transition:all .3s;z-index:90;padding:12px 18px;border-radius:0;background:#ffb866;color:#1a1206;font:600 14px/1 Inter,system-ui,sans-serif;max-width:calc(100vw - 32px)';
       document.body.appendChild(toastEl); }
     toastEl.textContent = msg; toastEl.style.opacity = '1'; toastEl.style.transform = 'translateX(-50%)';
     clearTimeout(toast.t); toast.t = setTimeout(function () { toastEl.style.opacity = '0'; toastEl.style.transform = 'translateX(-50%) translateY(20px)'; }, 1900);
@@ -332,19 +332,19 @@
   function bkSave() { try { localStorage.setItem(BK_KEY, JSON.stringify(bk)); } catch (e) { } bkSync(); bkListeners.forEach(function (f) { f(); }); }
   function bkSync() {
     document.querySelectorAll('[data-bk-count]').forEach(function (b) { b.textContent = bk.ids.length; b.hidden = !bk.ids.length; });
-    document.querySelectorAll('[data-sc-add]').forEach(function (b) { var on = bk.ids.indexOf(b.getAttribute('data-sc-add')) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); var l = b.querySelector('.lab'); if (l) l.textContent = on ? t('In your basket') : t('Add to basket'); });
+    document.querySelectorAll('[data-sc-add]').forEach(function (b) { var on = bk.ids.indexOf(b.getAttribute('data-sc-add')) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); var l = b.querySelector('.lab'); if (l) l.textContent = on ? t('In your pack') : t('Add to pack'); });
   }
   function bkToggle(id, reqAttr) {
     var i = bk.ids.indexOf(id);
-    if (i >= 0) { bk.ids.splice(i, 1); toast(t('Removed from your basket')); }
+    if (i >= 0) { bk.ids.splice(i, 1); toast(t('Removed from your pack')); }
     else { var req = (window.SC_EL && SC_EL[id] && SC_EL[id].req) || (reqAttr ? reqAttr.split(',') : []), added = [];
       req.forEach(function (r) { if (bk.ids.indexOf(r) < 0) { bk.ids.push(r); added.push(r); } }); bk.ids.push(id); track('add-to-basket', id);
-      toast(added.length ? t('Added, with the element it needs') : t('Added to your basket')); }
+      toast(added.length ? t('Added, with the element it needs') : t('Added to your pack')); }
     bkSave();
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-sc-add]'); if (a) { bkToggle(a.getAttribute('data-sc-add'), a.getAttribute('data-req')); return; }
-    var st = ev.target.closest('[data-sc-style]'); if (st) { bk.style = st.getAttribute('data-sc-style'); bkSave(); toast(t('Style set for your basket: {name}', { name: st.getAttribute('data-name') })); }
+    var st = ev.target.closest('[data-sc-style]'); if (st) { bk.style = st.getAttribute('data-sc-style'); bkSave(); toast(t('Style set for your pack: {name}', { name: st.getAttribute('data-name') })); }
   });
   window.addEventListener('storage', function (e) { if (e.key === BK_KEY) { bk = bkGet(); bkSync(); bkListeners.forEach(function (f) { f(); }); } });
   bkSync();
@@ -362,7 +362,7 @@
     if (q.e) { bk.ids = q.e.split(',').filter(function (id) { return EL[id]; }); bk.starter = q.starter === '1'; bkSave(); }
     function system() { return bk.ids.filter(function (id) { return EL[id].k === 'system'; })[0]; }
     function reason(m) {
-      if (/both system elements/.test(m)) return t('both are complete game systems; a basket holds one');
+      if (/both system elements/.test(m)) return t('both are complete game systems; a pack holds one');
       if (/own the same system/.test(m)) return t('they do the same job; pick one');
       if (/^time:/.test(m)) return t('one runs turn by turn, the other on a running clock');
       if (/^coords:/.test(m)) return t('they need different views of the world');
@@ -446,4 +446,35 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('in'); });
+})();
+
+/* ---------- element list: search over the cards. A search shows matches from every category; choosing a category clears
+   the search. "/" focuses the field, Esc clears it; ?q= fills it and ?filter=<category letter> opens that category. */
+(function () {
+  var box = document.querySelector('.nt-search'); if (!box) return;
+  var input = box.querySelector('input'), out = box.querySelector('output'), none = document.querySelector('.nt-none');
+  var cards = [].slice.call(document.querySelectorAll('#sc-grid .sc-card')), chips = [].slice.call(document.querySelectorAll('[data-filter]'));
+  var all = chips.filter(function (c) { return c.getAttribute('data-filter') === 'all'; })[0];
+  var text = cards.map(function (c) { return (c.textContent + ' ' + (c.getAttribute('href') || '')).toLowerCase(); });
+  var tpl = out.getAttribute('data-tpl') || '{n} / {total}', busy = false;
+  function show(n) { out.textContent = n == null ? '' : tpl.replace('{n}', n).replace('{total}', cards.length); if (none) none.hidden = n !== 0; }
+  function run() {
+    var q = input.value.trim().toLowerCase();
+    if (!q) { show(null); cards.forEach(function (c, i) { if (c.hasAttribute('data-nt-off')) { c.removeAttribute('data-nt-off'); c.hidden = false; } }); return; }
+    if (all && all.getAttribute('aria-pressed') !== 'true') { busy = true; all.click(); busy = false; }
+    var words = q.split(/\s+/), n = 0;
+    cards.forEach(function (c, i) { var ok = words.every(function (w) { return text[i].indexOf(w) >= 0; }); c.hidden = !ok; if (ok) { n++; c.removeAttribute('data-nt-off'); c.classList.add('in'); } else c.setAttribute('data-nt-off', ''); });
+    show(n);
+  }
+  input.addEventListener('input', run);
+  chips.forEach(function (c) { c.addEventListener('click', function () { if (busy || !input.value) return; input.value = ''; cards.forEach(function (x) { x.removeAttribute('data-nt-off'); }); show(null); }); });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); input.focus(); input.select(); }
+    else if (e.key === 'Escape' && t === input) { input.value = ''; run(); input.blur(); }
+  });
+  var f = /[?&]filter=([A-Za-z]+)/.exec(location.search), fc = f && chips.filter(function (c) { return c.getAttribute('data-filter') === f[1]; })[0];
+  if (fc) fc.click();
+  var m = /[?&]q=([^&#]*)/.exec(location.search);
+  if (m) { try { input.value = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { } run(); }
 })();

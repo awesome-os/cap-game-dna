@@ -8,7 +8,7 @@
   "oneLiner": "A grading layer on top of the F-04 beat judge: a fourth tier, Barely, at the outer edge of the Good window; a sound for every tier scheduled on the beat it answered (a late press sounds at its press) and a small animation for every tier above the player (Perfect bursts, Good settles, Barely teeters with a sweat drop, Miss drops with a puff); and when the song or level ends, a results card with three grades, a bar per section and one comment picked from the worst section and what cost it the most. Optional perfect challenge (the first miss ends the run) and one hidden skill-star beat. Grades, weights, the barely edge and the comment rules are plain data with a checker.",
   "fits": [
     "rhythm and music mini-games (a graded song with sections)",
-    "turn-based or action games that already judge an action on the beat (F-04)",
+    "turn-based or action games that already rate an action on the beat (F-04)",
     "any level, wave or song that should end on a short, readable verdict"
   ],
   "notFor": [

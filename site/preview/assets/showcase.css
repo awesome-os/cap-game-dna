@@ -539,3 +539,265 @@ html[lang="zh-Hant-TW"] :is(h1, h2, h3) { letter-spacing: 0; }
 .sc-el-sub { margin: -4px 0 10px; color: var(--muted); font-size: 17px; font-weight: 600; }
 .sc-card-sub { display: block; color: var(--muted); font-size: 13px; font-weight: 600; margin-top: 2px; }
 .sc-prompt-lang { margin: 0 0 12px; }
+
+/* =====================================================================================================================
+   Night road: every showcase page takes the home page's palette, type and thin-line components. These rules sit
+   on <html class="sc night"> and come after the base rules above, which they override. Fraunces comes from the home
+   page's own files (assets/q2/fonts/); the Chinese title face is a subset made by tools/showcase/night/fonts.py. */
+@font-face { font-family: 'Fraunces'; src: url(q2/fonts/fraunces.woff2) format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url(q2/fonts/fraunces-italic.woff2) format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Noto Serif TC Q2'; src: url(fonts/noto-serif-tc-titles.woff2) format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+
+html.night {
+  --bg: #05060f; --bg-2: #080a17; --surface: #0b0d1c; --surface-2: #111427; --line: rgba(241, 234, 217, .13); --line-2: rgba(241, 234, 217, .24);
+  --fg: #f1ead9; --ink: #f1ead9; --muted: #a9a7b8; --dim: #a9a7b8; --faint: #6f6e85; --amber: #ffb866;
+  --hot: #ffb866; --hot-2: #ffb866; --cool: #8f8ad6; --on-hot: #1a1206; --glow: #ffb866;
+  --grad: linear-gradient(#ffb866, #ffb866);
+  --serif: 'Fraunces', 'Noto Serif TC Q2', 'Songti TC', 'Noto Serif TC', Georgia, serif;
+  --sans: 'Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'PingFang TC', ui-monospace, Menlo, monospace;
+  --r: 3px; --maxw: 1200px;
+}
+html.night body { font: 400 16px/1.6 var(--sans); }
+html.night :focus-visible { outline: 1px solid var(--amber); outline-offset: 4px; border-radius: 0; }
+html.night .sc-aurora, html.night .sc-hero::after { display: none; }
+
+/* ---------- type ---------- */
+html.night h1, html.night h2, html.night .sc-big { font-family: var(--serif); font-weight: 340; font-variation-settings: 'opsz' 96, 'SOFT' 60; letter-spacing: -.012em; text-wrap: balance; }
+html.night h1 { font-size: clamp(36px, 4.1vw, 60px); line-height: 1.05; }
+html.night h2 { font-size: clamp(30px, 3.3vw, 46px); line-height: 1.08; margin-bottom: 18px; }
+html.night h3, html.night .sc-h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; letter-spacing: 0; }
+html.night .sc-grad, html.night .sc-big b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--amber); font-style: italic; font-weight: 320; }
+html.night .sc-big { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; }
+html.night:lang(zh-Hant-TW) h1, html.night:lang(zh-Hant-TW) h2, html.night:lang(zh-Hant-TW) .sc-big { font-weight: 500; letter-spacing: .02em; line-height: 1.24; word-break: auto-phrase; }
+html.night:lang(zh-Hant-TW) h3, html.night:lang(zh-Hant-TW) .sc-h3 { font-weight: 500; }
+html.night:lang(zh-Hant-TW) .sc-grad, html.night:lang(zh-Hant-TW) .sc-big b { font-style: normal; font-weight: 500; }
+html.night .sc-eyebrow, html.night .nt-kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 18px; font: 500 11.5px/1.3 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+html.night .sc-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--line-2); }
+html.night .nt-kicker i { width: 40px; height: 1px; background: var(--line-2); }
+html.night .nt-kicker b { font-weight: 600; color: var(--ink); }
+html.night .nt-kicker a { color: var(--ink); border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color .2s, color .2s; }
+html.night .nt-kicker a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+html.night:lang(zh-Hant-TW) .sc-eyebrow, html.night:lang(zh-Hant-TW) .nt-kicker { letter-spacing: .06em; font-size: 12.5px; }
+html.night .sc-lede, html.night .sc-sub { color: #cfcbd6; font-size: clamp(15px, 1.15vw, 17.5px); line-height: 1.68; }
+html.night .sc-sub b { color: var(--ink); font-weight: 500; }
+html.night .sc-sec { padding: 88px 0; }
+html.night .sc-sec.sc-tight { padding: 44px 0; }
+@media (max-width: 600px) { html.night .sc-sec { padding: 56px 0; } html.night .sc-sec.sc-tight { padding: 32px 0; } }
+
+/* ---------- header: the home page's thin line ---------- */
+html.night .sc-top { background: rgba(5, 6, 15, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+html.night .sc-top .sc-wrap { max-width: none; padding: 0 clamp(20px, 5vw, 72px); gap: 22px; height: 62px; font: 450 13.5px/1 var(--sans); color: #c2bfcc; }
+html.night .sc-brand { font: 600 13px/1 var(--mono); letter-spacing: .42em; text-transform: uppercase; color: var(--ink); }
+html.night .sc-brand svg { display: none; }
+html.night .nt-rule { flex: 1; height: 1px; background: var(--line-2); min-width: 12px; }
+html.night .sc-nav { margin-left: 0; gap: 26px; }
+html.night .sc-nav a { padding: 0; border-radius: 0; font: inherit; color: inherit; }
+html.night .sc-nav a:hover { background: none; color: var(--ink); }
+html.night .sc-nav a[aria-current="page"] { color: var(--ink); box-shadow: 0 7px 0 -6px var(--amber); }
+html.night .sc-bk-link b { background: var(--amber); color: var(--on-hot); border-radius: 0; }
+html.night .sc-lang { padding-left: 22px; border-left: 1px solid var(--line-2); gap: 12px; font: inherit; color: inherit; }
+html.night .sc-lang span { display: none; }
+html.night .sc-lang a { color: inherit; font-weight: 450; }
+html.night .sc-lang a[aria-current] { color: var(--ink); }
+html.night .sc-gh-link { color: inherit; font: inherit; border: 0; padding: 0; background: none; }
+html.night .sc-gh-link:hover { color: var(--ink); background: none; }
+html.night .sc-top-cta { display: none; }
+@media (max-width: 900px) { html.night .sc-gh-link span { display: none; } html.night .sc-nav { gap: 18px; } }
+@media (max-width: 720px) {
+  html.night .sc-top .sc-wrap { height: auto; flex-wrap: wrap; gap: 10px 14px; padding-top: 16px; padding-bottom: 12px; }
+  html.night .sc-brand { letter-spacing: .3em; font-size: 12px; }
+  html.night .sc-nav { display: flex; order: 5; width: 100%; gap: 18px; overflow-x: auto; scrollbar-width: none; font-size: 13px; }
+  html.night .sc-nav::-webkit-scrollbar { display: none; }
+  html.night .sc-lang { padding-left: 14px; }
+}
+
+/* ---------- buttons, chips ---------- */
+html.night .sc-btn { height: 42px; padding: 0 18px; border-radius: 0; border: 1px solid var(--line-2); background: rgba(241, 234, 217, .05); font: 500 14px/1 var(--sans); }
+html.night .sc-btn:hover { background: rgba(241, 234, 217, .05); border-color: var(--amber); color: var(--amber); transform: none; }
+html.night .sc-btn.sm { height: 34px; padding: 0 13px; font-size: 13px; }
+html.night .sc-btn.lg { height: 48px; padding: 0 22px; font-size: 15px; }
+html.night .sc-btn-hot, html.night .sc-btn-hot:hover { background: var(--amber); border-color: var(--amber); color: var(--on-hot); font-weight: 600; box-shadow: none; }
+html.night .sc-btn-hot:hover { background: #ffc98a; border-color: #ffc98a; color: var(--on-hot); }
+html.night .sc-btn.done { box-shadow: 0 0 0 1px var(--amber); }
+html.night .sc-chips { gap: 0 22px; margin: 0 0 30px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 0; }
+html.night .sc-chip { height: 40px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--dim); font: 450 14px/1 var(--sans); gap: 8px; box-shadow: none; }
+html.night .sc-chip i { display: none; }
+html.night .sc-chip[data-num]::before { content: attr(data-num); font: 500 11.5px/1 var(--mono); letter-spacing: .06em; color: var(--faint); }
+html.night .sc-chip:hover { color: var(--ink); }
+html.night .sc-chip[aria-pressed="true"] { background: none; color: var(--ink); box-shadow: inset 0 -1px 0 var(--amber); }
+html.night .sc-chip[aria-pressed="true"]::before { color: var(--amber); }
+
+/* ---------- cards and thumbnails ---------- */
+html.night .sc-thumb { background: #03040a; }
+html.night .sc-card { border-radius: 0; background: none; border: 0; overflow: visible; }
+html.night .sc-card .sc-thumb { box-shadow: 0 0 0 1px var(--line); transition: box-shadow .25s, transform .25s; }
+html.night .sc-card:hover, html.night .sc-card:focus-visible { transform: none; box-shadow: none; }
+html.night .sc-card:hover .sc-thumb, html.night .sc-card:focus-visible .sc-thumb { box-shadow: 0 0 0 1px var(--amber), 0 0 26px rgba(255, 184, 102, .25); transform: translateY(-2px); }
+html.night .sc-card-body { padding: 13px 0 6px; gap: 5px; }
+html.night .sc-card-name { font: 400 19px/1.22 var(--serif); letter-spacing: 0; }
+html.night .sc-card-line { font-size: 14px; line-height: 1.5; color: var(--dim); }
+html.night .sc-card-meta { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+html.night:lang(zh-Hant-TW) .sc-card-meta { letter-spacing: .02em; font-size: 12px; }
+html.night .sc-dot { width: 5px; height: 5px; border-radius: 0; }
+html.night .sc-gen { color: #c9b98f; }
+html.night .sc-card-alt { color: var(--dim); }
+html.night .sc-grid { gap: 30px 22px; }
+html.night .sc-tile { border-radius: 0; }
+html.night .sc-tile:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--amber), 0 0 26px rgba(255, 184, 102, .22); }
+html.night .sc-tile-cap { font: 400 15px/1.2 var(--serif); }
+
+/* ---------- top band: a still of the road behind the page title ---------- */
+html.night .nt-band, html.night .sc-el-top { position: relative; isolation: isolate; overflow: hidden; }
+html.night .nt-still { position: absolute; z-index: -2; left: 0; top: 0; width: 100%; height: var(--still-h, 100%); max-width: none; object-fit: cover; object-position: 50% 58%; image-rendering: pixelated; }
+html.night .nt-band::before, html.night .sc-el-top::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: var(--still-h, 100%);
+  background: linear-gradient(90deg, rgba(5, 6, 15, .94) 0%, rgba(5, 6, 15, .82) 34%, rgba(5, 6, 15, .28) 70%, rgba(5, 6, 15, .12) 100%), linear-gradient(180deg, rgba(5, 6, 15, .5) 0%, rgba(5, 6, 15, 0) 30%, rgba(5, 6, 15, 0) 62%, var(--bg) 100%); }
+html.night .nt-band { padding: clamp(56px, 9vh, 96px) 0 clamp(40px, 6vh, 64px); min-height: clamp(400px, 54vh, 520px); display: flex; align-items: center; }
+html.night .nt-band > .sc-wrap { width: 100%; }
+html.night .nt-band .nt-still { object-position: 50% 30%; }
+html.night .nt-band .sc-wrap > * { max-width: 620px; }
+html.night .nt-band h1 em { font-style: italic; font-weight: 320; color: var(--amber); }
+html.night:lang(zh-Hant-TW) .nt-band h1 em { font-style: normal; font-weight: 500; }
+html.night .nt-band .sc-lede { margin: 18px 0 0; max-width: 34em; }
+html.night .nt-search { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 30px; border-bottom: 1px solid var(--amber); }
+html.night .nt-search input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; font: 340 24px/1.2 var(--serif); color: var(--ink); background: none; border: 0; padding: 6px 0 10px; outline: none; border-radius: 0; }
+html.night .nt-search input::placeholder { color: #8b889c; }
+html.night .nt-search input::-webkit-search-cancel-button { display: none; }
+html.night .nt-search kbd { font: 500 11px/1 var(--mono); min-width: 17px; padding: 3px 5px; border: 1px solid var(--line-2); text-align: center; color: var(--ink); }
+html.night .nt-search output { font: 500 11.5px/1 var(--mono); letter-spacing: .08em; color: var(--dim); white-space: nowrap; }
+html.night .nt-none { margin: 0 0 30px; font: italic 340 22px/1.3 var(--serif); color: var(--dim); }
+html.night .nt-none[hidden] { display: none; }
+html.night .nt-band + .sc-sec { padding-top: 26px; }
+@media (max-width: 720px) {
+  html.night .nt-band::before, html.night .sc-el-top::before { background: linear-gradient(180deg, rgba(5, 6, 15, .62) 0%, rgba(5, 6, 15, .74) 55%, var(--bg) 100%); }
+  html.night .nt-search kbd { display: none; }
+  html.night .nt-search input { font-size: 20px; }
+}
+
+/* ---------- element page ---------- */
+html.night .sc-el-top { --still-h: 400px; padding: 44px 0 44px; }
+html.night .sc-el-top .nt-still { object-position: 50% 34%; filter: brightness(.72); }
+html.night .sc-crumbs { margin-bottom: 22px; }
+html.night .sc-el-head { margin-bottom: 30px; }
+html.night .sc-el-head h1 { font-size: clamp(34px, 4.1vw, 58px); max-width: 15em; }
+html.night .sc-el-sub { font: 500 20px/1.3 var(--serif); color: var(--amber); margin: 10px 0 0; }
+html.night .sc-demo { border-radius: 0; background: #03040a; box-shadow: 0 0 0 1px var(--line-2), 0 40px 90px -50px rgba(255, 184, 102, .35); }
+html.night .sc-demo-bar { background: rgba(5, 6, 15, .9); font-size: 13px; }
+html.night .sc-live { color: var(--amber); letter-spacing: .2em; font-weight: 500; }
+html.night .sc-live i { border-radius: 0; width: 6px; height: 6px; background: var(--amber); box-shadow: none; animation: nt-blink 1.6s steps(2) infinite; }
+@keyframes nt-blink { 50% { opacity: .25; } }
+html.night .sc-demo-open { font-weight: 500; }
+html.night .sc-demo-open:hover { color: var(--amber); }
+html.night .sc-what { font: 340 clamp(21px, 2.2vw, 29px)/1.38 var(--serif); letter-spacing: 0; max-width: 34em; }
+html.night:lang(zh-Hant-TW) .sc-what { font-weight: 500; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.6; }
+html.night .sc-fits-lab { letter-spacing: .2em; font-weight: 500; color: var(--dim); }
+html.night .sc-fit { border-radius: 0; background: none; border: 0; border-left: 1px solid var(--line-2); padding: 3px 0 3px 12px; margin-right: 8px; color: #cfcbd6; font-size: 14px; }
+html.night .sc-tested { font: 400 12px/1.7 var(--mono); letter-spacing: .02em; color: var(--dim); padding-left: 14px; border-left: 1px solid var(--amber); }
+html.night .sc-moment a { border-radius: 0; }
+html.night .sc-moment a:hover { box-shadow: 0 0 0 1px var(--amber), 0 0 26px rgba(255, 184, 102, .22); }
+html.night .sc-moment a:hover img { transform: none; }
+html.night .sc-moment-go { border-radius: 0; background: rgba(5, 6, 15, .8); }
+html.night .sc-moment figcaption { font-size: 14.5px; color: var(--dim); }
+html.night .sc-mini-steps li::before { border-radius: 0; background: none; box-shadow: none; color: var(--amber); font: 500 13px/1 var(--mono); width: 30px; height: 26px; border-bottom: 1px solid var(--amber); top: -4px; content: '0' counter(m); }
+html.night .sc-mini-steps code, html.night .sc-code .s { color: var(--amber); }
+html.night .sc-term { background: #03040a; border-radius: 0; }
+html.night .sc-term-bar { background: none; }
+html.night .sc-term-bar i, html.night .sc-term-bar i:nth-child(1), html.night .sc-term-bar i:nth-child(2), html.night .sc-term-bar i:nth-child(3) { width: 5px; height: 5px; border-radius: 0; background: var(--faint); }
+html.night .sc-term-bar i:nth-child(1) { background: var(--amber); }
+html.night .sc-term pre { color: #cfcbd6; }
+html.night .sc-prompt-card { box-shadow: 0 0 0 1px var(--line-2), 0 40px 90px -50px rgba(255, 184, 102, .3); }
+html.night .sc-fold-btn { border-radius: 0; }
+html.night .sc-try, html.night .sc-tries > * { border-radius: 0; }
+
+/* ---------- list page sections ---------- */
+html.night .sc-combine { background: var(--bg-2); }
+html.night .sc-tab { border-radius: 0; background: none; border: 1px solid var(--line); font: 400 17px/1.1 var(--serif); padding: 12px 16px; }
+html.night .sc-tab small { letter-spacing: .08em; }
+html.night .sc-tab[aria-selected="true"] { background: rgba(241, 234, 217, .05); border: 1px solid var(--amber); }
+html.night .sc-kit-el .sc-thumb { border-radius: 0; }
+html.night .sc-kit-el:hover .sc-thumb { box-shadow: 0 0 0 1px var(--amber), 0 0 22px rgba(255, 184, 102, .22); transform: translateY(-2px); }
+html.night .sc-kit-helix .strand { stroke: rgba(241, 234, 217, .3); }
+html.night .sc-kit-prompt { box-shadow: 0 0 0 1px var(--line-2); }
+html.night .sc-get-card, html.night .sc-how li { border-radius: 0; background: none; border: 0; border-top: 1px solid var(--line-2); padding: 22px 0 0; }
+html.night .sc-get-card h3, html.night .sc-get-card p, html.night .sc-step-no { margin-left: 0; margin-right: 0; }
+html.night .sc-get-vis { border-radius: 0; background: #03040a; }
+html.night .sc-get-play { border-radius: 0; background: var(--amber); box-shadow: none; }
+html.night .sc-files { background: #03040a; }
+html.night .sc-file { border-radius: 0; background: none; }
+html.night .sc-file-ic { border-radius: 0; background: var(--amber); color: var(--on-hot); }
+html.night .sc-file-ic.md { background: none; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
+html.night .sc-code { border-radius: 0; }
+html.night .sc-code .k { color: #c9b98f; } html.night .sc-code .n { color: #b9c4e8; }
+html.night .sc-how li::after { height: 1px; }
+html.night .sc-how-no { font: 300 54px/1 var(--serif); letter-spacing: -.03em; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--amber); }
+html.night .sc-step-no { letter-spacing: .2em; font-weight: 500; }
+html.night .sc-promo-frame, html.night .sc-promo video { border-radius: 0; }
+
+/* ---------- footer ---------- */
+html.night .sc-foot { background: var(--bg); border-top: 1px solid var(--line); }
+html.night .sc-foot-brand { font: 600 13px/1 var(--mono); letter-spacing: .42em; text-transform: uppercase; }
+html.night .sc-foot-brand svg { display: none; }
+html.night .sc-foot-links a:hover { color: var(--amber); }
+html.night .sc-cta { border-radius: 0; background: none; border: 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); padding: 26px 0; box-shadow: none; }
+html.night .sc-cta h3 { font-size: 24px; }
+html.night .nt-stop { display: inline-flex; align-items: baseline; gap: .7em; }
+
+/* ---------- every other showcase page (pack, styles, start, about, tests, blog): square corners, thin lines, no purple ---------- */
+html.night [class^="sc-"], html.night [class*=" sc-"] { border-radius: 0; }
+html.night .sc-bk-panel, html.night .sc-style, html.night .sc-about-grid article, html.night .sc-try, html.night .sc-records, html.night .sc-start-box, html.night .sc-post-hero > a { background: rgba(241, 234, 217, .025); border: 1px solid var(--line); box-shadow: none; }
+html.night .sc-bk-item, html.night .sc-pick { background: none; border: 1px solid var(--line); }
+html.night .sc-pick:hover, html.night .sc-style:hover, html.night .sc-try:hover, html.night .sc-records:hover { border-color: var(--amber); transform: none; box-shadow: none; }
+html.night .sc-pick-add { background: none; border: 1px solid var(--line-2); color: var(--ink); }
+html.night .sc-pick-add:hover, html.night .sc-pick.on .sc-pick-add { background: var(--amber); border-color: var(--amber); color: var(--on-hot); }
+html.night .sc-pick-name a { font: 400 16px/1.25 var(--serif); }
+html.night .sc-gen, html.night .sc-el-tag, html.night .sc-el-gen b, html.night .sc-card .sc-gen { color: #c9b98f; background: none; border-color: var(--line-2); }
+html.night .sc-h1-sm { font-size: clamp(32px, 3.6vw, 50px); }
+html.night .sc-tbl th { background: none; border-bottom: 1px solid var(--line-2); font: 500 11.5px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+html.night:lang(zh-Hant-TW) .sc-tbl th { letter-spacing: .04em; font-size: 12.5px; }
+html.night .sc-post-body code, html.night code { color: #e6cfa0; }
+html.night .sc-post-body h2 { font-size: clamp(26px, 2.6vw, 36px); }
+html.night .sc-post-body a, html.night .sc-sub a, html.night .sc-el-gen a, html.night .sc-el-alt a { border-bottom: 1px solid var(--line-2); }
+html.night .sc-post-body a:hover, html.night .sc-sub a:hover, html.night .sc-el-gen a:hover, html.night .sc-el-alt a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+html.night select, html.night input[type="text"] { border-radius: 0; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); }
+html.night main img, html.night main video { border-radius: 0; }
+
+/* ---------- phone header, labels, square corners ---------- */
+html.night main *, html.night .sc-top *, html.night .sc-foot * { border-radius: 0 !important; }
+html.night .sc-get-vis { min-height: 0; overflow: hidden; }
+html.night .sc-about-grid { margin-top: 34px; gap: 22px; }
+html.night .sc-about > h1 { margin-bottom: 18px; }
+html.night .sc-about .sc-how { margin-top: 34px; }
+html.night .sc-try-el.me .sc-thumb { box-shadow: 0 0 0 1px var(--amber); }
+html.night .sc-gh-link { order: 3; } html.night .sc-lang { order: 4; }
+html.night:lang(zh-Hant-TW) h1[lang="en"] { font-weight: 340; letter-spacing: -.012em; line-height: 1.08; word-break: normal; }
+html.night .nt-kicker { align-items: baseline; }
+html.night .nt-kicker i { align-self: center; }
+@media (max-width: 720px) {
+  html.night .sc-top { position: static; }
+  html.night .nt-band { min-height: 0; padding: 44px 0 34px; }
+  html.night .nt-kicker { gap: 6px 12px; letter-spacing: .12em; color: #cfcbd6; }
+  html.night .sc-crumbs.nt-kicker i { width: 16px; }
+  html.night .nt-kicker i { width: 20px; }
+}
+
+/* ---------- pack panel on phones, small fixes ---------- */
+html.night .sc-bk, html.night .sc-bk-main, html.night .sc-bk-panel, html.night .sc-bk-tray, html.night .sc-bk-item, html.night .sc-bk-pickwrap { min-width: 0; max-width: 100%; }
+html.night .sc-bk-item { overflow-wrap: anywhere; }
+html.night .sc-bk-item > span, html.night .sc-bk-item b { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+html.night .sc-el-head .sc-btn:not(.sc-btn-hot) { background: rgba(5, 6, 15, .78); }
+html.night:lang(zh-Hant-TW) .nt-none { font-style: normal; font-weight: 500; }
+html.night .sc-tabs { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); padding-right: 48px; }
+/* phones: the header is one row like the home page's (brand, Pack with its count, GitHub, language); the other page links are in the footer */
+@media (max-width: 720px) {
+  html.night .sc-top .sc-wrap { flex-wrap: nowrap; padding-top: 14px; padding-bottom: 14px; gap: 10px 14px; }
+  html.night .sc-nav { order: 0; width: auto; overflow: visible; flex: none; }
+  html.night:not(.sc-internal) .sc-nav a:not(.sc-bk-link) { display: none; }
+  html.night .sc-brand { letter-spacing: .22em; }
+}
+html.night .sc-bk-item a { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  html.night .sc-top .sc-wrap { padding-left: 14px; padding-right: 14px; gap: 10px; }
+  html.night .nt-rule { min-width: 0; }
+  html.night .sc-brand { letter-spacing: .12em; }
+  html.night .sc-lang { padding-left: 10px; gap: 8px; }
+}

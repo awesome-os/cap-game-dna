@@ -30,6 +30,22 @@
   "Real 3D scenes on three.js: a third-person character and camera, painted billboard characters, a 3D tactics grid, toon outlines and cel shading.": "用 three.js 做的真 3D 場景：第三人稱角色與鏡頭、手繪看板角色、3D 戰棋格、卡通描邊和賽璐珞著色。",
   "One-screen mini-games you understand in seconds, and the shell that turns any small game into a short instant-play session.": "幾秒就看得懂的單畫面小遊戲，以及把任何小遊戲包成一局短短即玩的外殼（Instant-play shell，即玩外殼）。"
  },
+ "styles": {
+  "pixel8": "像是從 8-bit 家用主機出來的畫面：256×240 的畫面，由 8×8 的格子和 16×16 的圖塊組成，使用固定的主調色盤。",
+  "pixel16": "本站每個元素 demo 都用的風格：原生 256×224 畫布、整數倍放大，手繪的調色盤 sprite 帶 3–5 階明暗，三層以上的視差背景。",
+  "handheld4": "早期的單色掌機：整個畫面只用同一條色階上的四個深淺（S0 最亮，S1、S2，S3 最暗），由 8×8 的格子組成，輪廓線是 1 px 的 S3。",
+  "hd-diorama": "一座打了燈的小舞台：地面和道具會被照亮、投影、模糊，站在上面的角色則是始終銳利的像素紙片。",
+  "flat": "現代手機策略遊戲的棋盤：粉彩的幾何地塊微微浮出地面，圓形的雙色棋子，白色圓角卡片飄在柔和的陰影上。",
+  "watercolor": "一張實體的紙：畫面不是滲進紙裡的顏料，就是另外放上去的羊皮紙片；只有墨線是硬的，而且連墨線都會微微抖動。",
+  "cel": "電視動畫的戰鬥畫面：平塗的高彩度顏色，每個形狀都用粗的深紫墨線收邊，每種顏色只配一階硬邊陰影。",
+  "lowpoly": "從上方微微傾斜看下去的桌上模型：每個物件由幾塊幾何體組成，每個面只有一種顏色，沒有貼圖，也沒有輪廓線。",
+  "gothic": "用油彩畫的燭光墓室：底色近乎全黑，光稀少而珍貴；被照亮的東西都是暖色，其餘沉入陰影。",
+  "neon-vector": "向量顯示器的街機機台：所有東西都是黑色映像管上的一條細光線。",
+  "rubber-hose": "一卷印成棕褐色的早期有聲卡通膠卷：角色有沒有關節的橡皮管手腳、白色四指手套，線條粗細一致而且不停抖動。",
+  "lit-hd": "一個讓光落在上面的手繪世界：畫面全是平滑的筆觸，任何地方都沒有像素格。",
+  "painted-impasto": "感覺得到厚度的顏料：每個表面都由有厚度的筆觸構成，向光的一側是亮的稜線，另一側是暗的邊。",
+  "glass-ui": "玻璃擬態的 HUD（模糊的背景、靛藍色調、反光和漸層邊框），所有可互動的東西都用糖果般明亮的漸層，處處圓角，搭配一套俐落的幾何無襯線字。"
+ },
  "ui": {
   "The lantern road": "提燈的路",
   "{n} stops": "{n} 站",
@@ -255,10 +271,10 @@
   "Method": "方法",
   "about 6 minutes to read": "約 6 分鐘讀完",
   "Play the {name} demo": "玩 {name} 的 demo",
-  "{name}, one of the 100+ elements, running in its demo.": "{name}，超過 100 個元素之一，正在它的 demo 裡執行。",
+  "{name}, one of the {n} elements, running in its demo.": "{name}，{n} 個元素之一，正在它的 demo 裡執行。",
   "Try it on your game": "在你的遊戲上試試看",
   "Pick one element, copy its prompt, hand it to your agent.": "挑一個元素，複製它的 prompt，交給你的 agent。",
-  "100+ elements · {passed} of {reviewed} reviewed demos at or above the bar · <b>{tp}/{tn}</b> runs on unseen games passed, all versions counted. Open a row for each round and what went wrong.": "100+ 個元素 · 在 {reviewed} 個已評審的 demo 中，有 {passed} 個達到或超過標準 · 在沒看過的遊戲上跑了 <b>{tp}/{tn}</b>（所有版本都算進去）。展開每一列，可以看到每一輪的結果和出了什麼問題。",
+  "{n} elements · {passed} of {reviewed} reviewed demos at or above the bar · <b>{tp}/{tn}</b> runs on unseen games passed, all versions counted. Open a row for each round and what went wrong.": "{n} 個元素 · 在 {reviewed} 個已評審的 demo 中，有 {passed} 個達到或超過標準 · 在沒看過的遊戲上跑了 <b>{tp}/{tn}</b>（所有版本都算進去）。展開每一列，可以看到每一輪的結果和出了什麼問題。",
   "3D elements use three.js 0.149.0 (MIT), bundled with them.": "3D 元素使用 three.js 0.149.0（MIT），已隨元素一起打包。",
   "A fresh coding agent gets <b>only a game it has never seen, the module and the prompt</b>: no browser, no access to this project. A different agent then plays the result. A run passes when the element works, nothing in the game broke, and the game still plays to the end. When a run fails we fix the prompt or the module and run again; the old result stays below.": "全新的 coding agent 手上<b>只有一款它沒看過的遊戲、模組和 prompt</b>：沒有瀏覽器，也碰不到這個專案。接著由另一個 agent 實際玩過成品。元素有發揮作用、遊戲裡其他東西沒壞、而且遊戲仍能玩到結束，這次才算通過。冷測失敗時，我們會修正 prompt 或模組後重跑；舊的結果會留在下面。",
   "A library of game elements for people who make browser games with an AI coding agent. Each element is a demo you can play, a module file that does the hard part, and a prompt that tells your agent how to connect it to a game it has never seen. Elements combine: the pack turns several into one prompt.": "這是一個給用 AI coding agent 做瀏覽器遊戲的人使用的遊戲元素庫。每個元素都包含一個可以直接玩的 demo、一個負責處理難點的模組檔，以及一份 prompt，告訴你的 agent 怎麼把它接進一款它沒看過的遊戲。元素可以組合：背包會把多個元素合成一份 prompt。",
@@ -281,7 +297,7 @@
   "Try a phone-sized window if your game runs on phones.": "如果你的遊戲會在手機上執行，請用手機大小的視窗試試看。",
   "You need a browser game (one HTML file is enough) and a coding agent: Claude Code, Codex, Cursor or similar.": "你需要一款瀏覽器遊戲（一個 HTML 檔就夠了）和一個 coding agent：Claude Code、Codex、Cursor 或類似工具。",
   "Your game still plays to the end; nothing else changed.": "你的遊戲仍能玩到結束；其他都沒有改變。",
-  "I let AI agents add 100+ game features to games they'd never seen. A lot of the bugs were mine.": "我讓 AI agent 在它們沒看過的遊戲裡加了 100 多個遊戲功能，結果不少 bug 是我自己造成的。"
+  "I let AI agents add {n} game features to games they'd never seen. A lot of the bugs were mine.": "我讓 AI agent 在它們沒看過的遊戲裡加了 {n} 個遊戲功能，結果不少 bug 是我自己造成的。"
  },
  "js": {
   "{label} copied: paste it to your agent": "已複製{label}：貼給你的 agent",

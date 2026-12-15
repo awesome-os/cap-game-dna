@@ -1,6 +1,6 @@
 You ask your coding agent for "damage numbers that pop out of the enemy". It says done. Then the numbers float next to the wrong unit, the turn loop freezes, or the game's own autoplay can't finish a run anymore. The request was one sentence. The fix takes an afternoon.
 
-I wanted that one sentence to be reliable. So I built Game DNA: 100+ browser-game elements, from [hit-stop and screen shake](@/dna/hit-stop-shake/) to [card battles](@/dna/card-battle/), [tactics grids](@/dna/tactics-grid-3d/) and a [3D kart racer](@/dna/kart-racer-3d/), and tested every one of them the hard way: an agent with no hints adds it to a game it has never seen, and another agent plays the result. More than 700 judged runs later, the most useful finding is uncomfortable. When the agents failed, the cause was surprisingly often in my own docs.
+I wanted that one sentence to be reliable. So I built Game DNA: {{n}} browser-game elements, from [hit-stop and screen shake](@/dna/hit-stop-shake/) to [card battles](@/dna/card-battle/), [tactics grids](@/dna/tactics-grid-3d/) and a [3D kart racer](@/dna/kart-racer-3d/), and tested every one of them the hard way: an agent with no hints adds it to a game it has never seen, and another agent plays the result. More than 700 judged runs later, the most useful finding is uncomfortable. When the agents failed, the cause was surprisingly often in my own docs.
 
 Here is what's in the library, how the testing works, and the four stories that changed how I build it.
 
@@ -12,7 +12,7 @@ Each element is three things:
 - a prompt of at most 600 words that tells *your* agent how to wire the module into *your* game (it names the interfaces to look for, not a specific engine),
 - a playable demo.
 
-81 are drop-in add-ons: feel and effects, UI, audio. 20 are systems that would replace your core loop, like a card battle or a [squad tactics clash](@/dna/squad-clash/); those also come as starter games you can build on. There are 14 [art styles](@/styles/), and a [pack](@/basket/) that merges several elements into one prompt.
+{{addons}} are drop-in add-ons: feel and effects, UI, audio. {{systems}} are systems that would replace your core loop, like a card battle or a [squad tactics clash](@/dna/squad-clash/); those also come as starter games you can build on. There are {{styles}} [art styles](@/styles/), and a [pack](@/basket/) that merges several elements into one prompt.
 
 ## How an element earns its place
 

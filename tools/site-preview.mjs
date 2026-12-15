@@ -597,7 +597,7 @@ ${L.zh ? '<p class="sc-muted sc-prompt-lang">prompt 以英文寫給 agent，直�
     if (!L.zh) for (const st of S) write(`styles/${st.slug}.md`, plain(st.prompt));
     const cards = S.map((st, i) => `<article class="sc-style rv" style="--i:${i % 3}">
 <div class="sc-style-vis"><img src="${A(P)}../${st.shotA.replace(/^site\//, '')}" alt="${T('{name}: a tactics scene', { name: esc(st.name) })}" loading="lazy"${st.pixel ? ' class="px"' : ''}><img class="b" src="${A(P)}../${st.shot.replace(/^site\//, '')}" alt="" loading="lazy"${st.pixel ? ' class="px b"' : ''}></div>
-<div class="sc-style-body"><h3>${esc(st.name)}</h3><p${L.zh ? ' lang="en"' : ''}>${esc(short(st.essence))}</p>
+<div class="sc-style-body"><h3>${esc(st.name)}</h3>${L.zh && (I18N.styles || {})[st.slug] ? `<p>${esc(I18N.styles[st.slug])}</p>` : `<p${L.zh ? ' lang="en"' : ''}>${esc(short(st.essence))}</p>${L.zh ? ' ' + TBD : ''}`}
 <div class="sc-btns"><button type="button" class="sc-btn sm" data-copy-url="${L.zh ? A(P) + 'styles/' : ''}${st.slug}.md" data-label="${T('Style prompt')}">${ICON.copy}${T('Copy style prompt')}</button><button type="button" class="sc-btn sm ghost" data-sc-style="${st.slug}" data-name="${esc(st.name)}">${T('Use in pack')}</button></div></div>
 </article>`).join('');
     const body = `<section class="sc-sec sc-tight"><div class="sc-wrap">
@@ -650,7 +650,7 @@ ${L.zh ? '<p class="sc-muted sc-prompt-lang">prompt 以英文寫給 agent，直�
 <article><h2>${T('1. Visual review')}</h2><p>${T('Each demo is reviewed by a separate agent against commercial indie games, character by character and at 2x zoom. It passes at <b>7.5 out of 10 with no major issue</b> (parts not joined, placeholder art, debug leftovers, unreadable text on phones). Most elements needed several rounds.')}</p></article>
 <article><h2>${T('2. Runs on unseen games')}</h2><p>${T('A fresh coding agent gets <b>only a game it has never seen, the module and the prompt</b>: no browser, no access to this project. A different agent then plays the result. A run passes when the element works, nothing in the game broke, and the game still plays to the end. When a run fails we fix the prompt or the module and run again; the old result stays below.')}</p></article>
 </div>
-<p class="sc-sub" style="margin-top:28px">${T('100+ elements · {passed} of {reviewed} reviewed demos at or above the bar · <b>{tp}/{tn}</b> runs on unseen games passed, all versions counted. Open a row for each round and what went wrong.', { passed, reviewed, tp, tn })}</p>
+<p class="sc-sub" style="margin-top:28px">${T('{n} elements · {passed} of {reviewed} reviewed demos at or above the bar · <b>{tp}/{tn}</b> runs on unseen games passed, all versions counted. Open a row for each round and what went wrong.', { n: E.length, passed, reviewed, tp, tn })}</p>
 <div class="sc-tbl"><table><thead><tr><th>${T('Element')}</th><th>${T('Visual review')}</th><th>${T('Runs passed')}</th><th>${T('Rounds and failures')}</th></tr></thead><tbody>${rows}</tbody></table></div>
 </div></section>`;
     write(L.pre + 'tests/index.html', shell({ rel: 'tests/', title: T('How we test · Game DNA'), desc: T('How every Game DNA element is tested: visual review scores and runs by a fresh coding agent on games it never saw, failures included.'), body }));
@@ -687,23 +687,25 @@ ${L.zh ? '<p class="sc-muted sc-prompt-lang">prompt 以英文寫給 agent，直�
   {
     PT = 'blog';
     const slug = 'how-game-dna-works', rel = `blog/${slug}/`, P = '../../';
-    const title = "I let AI agents add 100+ game features to games they'd never seen. A lot of the bugs were mine.";
+    const NUM = { n: E.length, addons: E.filter(e => e.kind !== 'system').length, systems: E.filter(e => e.kind === 'system').length, styles: S.length };   // {{n}} etc. in the post
+    const title = "I let AI agents add {n} game features to games they'd never seen. A lot of the bugs were mine.";
     const desc = 'How Game DNA elements are built and tested: cold tests by a fresh agent on unseen games, a judge that plays, a strict visual critic, and four failures that changed the method.';
     // zh-TW: tools/showcase/blog/<slug>.zh-TW.md when it exists (same links), else the English body with a 尚未翻譯 note
     const zhMd = path.join(ROOT, 'tools', 'showcase', 'blog', slug + '.zh-TW.md'), zhPost = L.zh && fs.existsSync(zhMd);
-    const src = fs.readFileSync(zhPost ? zhMd : path.join(ROOT, 'tools', 'showcase', 'blog', slug + '.md'), 'utf8').replace(/\(@\//g, '(' + P);
+    const src = fs.readFileSync(zhPost ? zhMd : path.join(ROOT, 'tools', 'showcase', 'blog', slug + '.md'), 'utf8').replace(/\(@\//g, '(' + P)
+      .replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in NUM)) throw new Error('blog post: unknown count {{' + k + '}}'); return String(NUM[k]); });
     const missing = [...src.matchAll(/\]\((\.\.\/\.\.\/[^)]*)\)/g)].map(m => m[1].slice(P.length)).filter(u => !/^(tests|start|basket|styles|about)\/$/.test(u) && !(u.startsWith('dna/') && BY[u.split('/')[1]]));
     if (missing.length) throw new Error('blog post links to missing showcase pages: ' + missing.join(', '));
     const body = `<article class="sc-sec sc-tight sc-post"><div class="sc-wrap">
 <p class="sc-eyebrow"><a href="${P}elements/#how">${T('How it works')}</a> · ${T('Method')}</p>
-<h1 class="sc-post-h1">${esc(T(title))}</h1>
+<h1 class="sc-post-h1">${esc(T(title, NUM))}</h1>
 <p class="sc-post-meta">David Chen · <time datetime="${BLOG_PUBLISHED}">${L.zh ? BLOG_PUBLISHED.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1 年 $2 月 $3 日') : new Date(BLOG_PUBLISHED + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time> · ${T('about 6 minutes to read')}</p>${L.zh && !zhPost ? '\n<p class="sc-muted"><span class="sc-tbd">尚未翻譯</span> 這篇文章目前只有英文版。</p>' : ''}
-${(() => { const h = 'kart-racer-3d', HL = HERO_LOOPS[h]; return `<figure class="sc-post-hero"><a href="${P}dna/${h}/" aria-label="${T('Play the {name} demo', { name: esc(BY[h].name) })}" style="background-image:url('${A(P)}../assets/hero/${h}-poster.webp')">${HL ? `<span class="sc-post-loop" style="background-image:url('${A(P)}../assets/hero/${h}.webp');background-size:${HL.n * 100}% 100%;animation-duration:${HL.n * (HL.step || 120)}ms;animation-timing-function:steps(${HL.n}, jump-none)"></span>` : ''}</a><figcaption>${T('{name}, one of the 100+ elements, running in its demo.', { name: esc(BY[h].name) })} <a href="${P}dna/${h}/">${T('Play it')}</a>${L.zh ? '' : '.'}</figcaption></figure>`; })()}
+${(() => { const h = 'kart-racer-3d', HL = HERO_LOOPS[h]; return `<figure class="sc-post-hero"><a href="${P}dna/${h}/" aria-label="${T('Play the {name} demo', { name: esc(BY[h].name) })}" style="background-image:url('${A(P)}../assets/hero/${h}-poster.webp')">${HL ? `<span class="sc-post-loop" style="background-image:url('${A(P)}../assets/hero/${h}.webp');background-size:${HL.n * 100}% 100%;animation-duration:${HL.n * (HL.step || 120)}ms;animation-timing-function:steps(${HL.n}, jump-none)"></span>` : ''}</a><figcaption>${T('{name}, one of the {n} elements, running in its demo.', { n: E.length,  name: esc(BY[h].name) })} <a href="${P}dna/${h}/">${T('Play it')}</a>${L.zh ? '' : '.'}</figcaption></figure>`; })()}
 <div class="sc-md sc-post-body"${L.zh && !zhPost ? ' lang="en"' : ''}>${md2html(src, '')}</div>
 <div class="sc-cta"><div><h3>${T('Try it on your game')}</h3><p class="sc-muted">${T('Pick one element, copy its prompt, hand it to your agent.')}</p></div><a class="sc-btn sc-btn-hot lg" href="${P}start/">${ICON.play}${T('Start in 5 minutes')}</a></div>
 </div></article>`;
     const postUrl = CANON_BASE + L.pre + rel;
-    const postLd = { '@type': 'BlogPosting', '@id': postUrl + '#post', headline: T(title), description: T(desc), url: postUrl, inLanguage: zhPost ? 'zh-Hant-TW' : 'en',
+    const postLd = { '@type': 'BlogPosting', '@id': postUrl + '#post', headline: T(title, NUM), description: T(desc), url: postUrl, inLanguage: zhPost ? 'zh-Hant-TW' : 'en',
       datePublished: BLOG_PUBLISHED, dateModified: BLOG_MODIFIED, author: AUTHOR, publisher: AUTHOR, image: [canonImg(`blog-${slug}`)],
       mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl }, isPartOf: WEBSITE_REF };
     write(L.pre + `${rel}index.html`, shell({ rel, title: T('How Game DNA works · Game DNA'), desc: T(desc), body, og: `blog-${slug}`, ogType: 'article', jsonld: postLd }));

@@ -1,5 +1,5 @@
 {
- "base": "http://127.0.0.1:58681",
+ "base": "http://127.0.0.1:54010",
  "visited": [
   {
    "url": "/site/preview/",
@@ -22,16 +22,16 @@
    "ok": true
   },
   {
-   "url": "/site/preview/about/",
-   "w": 390,
-   "ok": true
-  },
-  {
    "url": "/site/preview/elements/",
    "w": 390,
    "ok": true
   },
   {
+   "url": "/site/preview/about/",
+   "w": 390,
+   "ok": true
+  },
+  {
    "url": "/site/preview/styles/",
    "w": 1280,
    "ok": true
@@ -127,17 +127,17 @@
    "ok": true
   },
   {
-   "url": "/site/preview/dna/battle-transition/",
-   "w": 1280,
-   "ok": true
-  },
-  {
    "url": "/site/preview/dna/art-direction-lock/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/battle-transition/",
+   "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/battle-transition/",
    "w": 390,
    "ok": true
   },
@@ -217,22 +217,27 @@
    "ok": true
   },
   {
+   "url": "/site/preview/dna/bullet-patterns/",
+   "w": 1280,
+   "ok": true
+  },
+  {
    "url": "/site/preview/dna/boss-telegraphs/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/bullet-patterns/",
-   "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/bullet-patterns/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/call-response/",
+   "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/camera-director/",
    "w": 1280,
    "ok": true
   },
@@ -247,13 +252,8 @@
    "ok": true
   },
   {
-   "url": "/site/preview/dna/camera-director/",
-   "w": 1280,
-   "ok": true
-  },
-  {
    "url": "/site/preview/dna/card-art/",
-   "w": 390,
+   "w": 1280,
    "ok": true
   },
   {
@@ -263,17 +263,17 @@
   },
   {
    "url": "/site/preview/dna/card-art/",
-   "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/card-battle/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/chip-music/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/card-battle/",
+   "w": 390,
    "ok": true
   },
   {
@@ -307,22 +307,27 @@
    "ok": true
   },
   {
-   "url": "/site/preview/dna/crafting-recipes/",
-   "w": 1280,
-   "ok": true
-  },
-  {
    "url": "/site/preview/dna/combat-forecast/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/crafting-recipes/",
+   "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/crafting-recipes/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/cutout-characters/",
+   "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/damage-numbers/",
    "w": 1280,
    "ok": true
   },
@@ -333,27 +338,22 @@
   },
   {
    "url": "/site/preview/dna/damage-numbers/",
-   "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/damage-numbers/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/damage-pop/",
    "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/damage-pop/",
-   "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/dialogue-box/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/damage-pop/",
+   "w": 390,
    "ok": true
   },
   {
@@ -387,23 +387,23 @@
    "ok": true
   },
   {
-   "url": "/site/preview/dna/drop-sort/",
-   "w": 1280,
-   "ok": true
-  },
-  {
    "url": "/site/preview/dna/draining-hp-bar/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/drop-sort/",
-   "w": 390,
+   "w": 1280,
    "ok": true
   },
   {
    "url": "/site/preview/dna/dungeon-floors/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/drop-sort/",
+   "w": 390,
    "ok": true
   },
   {
@@ -473,17 +473,17 @@
   },
   {
    "url": "/site/preview/dna/four-move-battle/",
+   "w": 390,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/grapple-swing/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/grid-range-path/",
    "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/grapple-swing/",
-   "w": 390,
    "ok": true
   },
   {
@@ -494,16 +494,16 @@
   {
    "url": "/site/preview/dna/hex-territory-war/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/hex-territory-war/",
+   "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/hit-sparks/",
    "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/hex-territory-war/",
-   "w": 390,
    "ok": true
   },
   {
@@ -673,12 +673,12 @@
   },
   {
    "url": "/site/preview/dna/motion-inputs/",
-   "w": 390,
+   "w": 1280,
    "ok": true
   },
   {
    "url": "/site/preview/dna/motion-inputs/",
-   "w": 1280,
+   "w": 390,
    "ok": true
   },
   {
@@ -707,17 +707,17 @@
    "ok": true
   },
   {
+   "url": "/site/preview/dna/on-map-skirmish/",
+   "w": 1280,
+   "ok": true
+  },
+  {
    "url": "/site/preview/dna/normal-maps/",
    "w": 1280,
    "ok": true
   },
   {
    "url": "/site/preview/dna/on-map-skirmish/",
-   "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/on-map-skirmish/",
    "w": 390,
    "ok": true
   },
@@ -733,12 +733,12 @@
   },
   {
    "url": "/site/preview/dna/painted-portraits/",
-   "w": 1280,
+   "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/painted-portraits/",
-   "w": 390,
+   "w": 1280,
    "ok": true
   },
   {
@@ -748,11 +748,6 @@
   },
   {
    "url": "/site/preview/dna/palette-swap/",
-   "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/painted-ui/",
    "w": 1280,
    "ok": true
   },
@@ -782,18 +777,33 @@
    "ok": true
   },
   {
+   "url": "/site/preview/dna/photo-mode/",
+   "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/painted-ui/",
+   "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/photo-mode/",
+   "w": 390,
+   "ok": true
+  },
+  {
    "url": "/site/preview/dna/physics-debris/",
+   "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/pick-door/",
    "w": 1280,
    "ok": true
   },
   {
    "url": "/site/preview/dna/physics-debris/",
    "w": 390,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/pick-door/",
-   "w": 1280,
    "ok": true
   },
   {
@@ -813,17 +823,17 @@
   },
   {
    "url": "/site/preview/dna/pin-rescue/",
-   "w": 390,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/pixel-font/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/pixel-scaler/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/pixel-font/",
+   "w": 390,
    "ok": true
   },
   {
@@ -833,17 +843,17 @@
   },
   {
    "url": "/site/preview/dna/pixel-scaler/",
+   "w": 390,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/platformer-feel/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/power-tower/",
    "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/platformer-feel/",
-   "w": 390,
    "ok": true
   },
   {
@@ -884,11 +894,6 @@
   {
    "url": "/site/preview/dna/radial-slowmo/",
    "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/radial-slowmo/",
-   "w": 390,
    "ok": true
   },
   {
@@ -897,8 +902,18 @@
    "ok": true
   },
   {
+   "url": "/site/preview/dna/radial-slowmo/",
+   "w": 390,
+   "ok": true
+  },
+  {
    "url": "/site/preview/dna/raycast-dungeon/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/raycast-dungeon/",
+   "w": 390,
    "ok": true
   },
   {
@@ -912,18 +927,13 @@
    "ok": true
   },
   {
-   "url": "/site/preview/dna/raycast-dungeon/",
+   "url": "/site/preview/dna/rhythm-grade/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/rhythm-stage/",
    "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/rhythm-grade/",
-   "w": 390,
    "ok": true
   },
   {
@@ -934,16 +944,16 @@
   {
    "url": "/site/preview/dna/ribbon-trails/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/ribbon-trails/",
+   "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/run-map/",
    "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/ribbon-trails/",
-   "w": 390,
    "ok": true
   },
   {
@@ -954,16 +964,16 @@
   {
    "url": "/site/preview/dna/save-slots/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/save-slots/",
+   "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/screen-distortion/",
    "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/save-slots/",
-   "w": 390,
    "ok": true
   },
   {
@@ -1012,6 +1022,16 @@
    "ok": true
   },
   {
+   "url": "/site/preview/dna/sky-dome-3d/",
+   "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/sky-dome-3d/",
+   "w": 390,
+   "ok": true
+  },
+  {
    "url": "/site/preview/dna/springy-ui/",
    "w": 1280,
    "ok": true
@@ -1047,18 +1067,28 @@
    "ok": true
   },
   {
+   "url": "/site/preview/dna/squash-stretch/",
+   "w": 1280,
+   "ok": true
+  },
+  {
    "url": "/site/preview/dna/squad-formation/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/squash-stretch/",
-   "w": 1280,
+   "w": 390,
    "ok": true
   },
   {
-   "url": "/site/preview/dna/squash-stretch/",
+   "url": "/site/preview/dna/squish-merge/",
    "w": 390,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/squish-merge/",
+   "w": 1280,
    "ok": true
   },
   {
@@ -1097,17 +1127,17 @@
    "ok": true
   },
   {
-   "url": "/site/preview/dna/talking-portraits/",
-   "w": 1280,
-   "ok": true
-  },
-  {
    "url": "/site/preview/dna/tactics-grid-3d/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/talking-portraits/",
+   "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/talking-portraits/",
    "w": 390,
    "ok": true
   },
@@ -1124,16 +1154,16 @@
   {
    "url": "/site/preview/dna/threat-range/",
    "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/threat-range/",
-   "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/tilt-shift/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/threat-range/",
+   "w": 390,
    "ok": true
   },
   {
@@ -1154,16 +1184,16 @@
   {
    "url": "/site/preview/dna/timing-bar/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/timing-bar/",
+   "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/title-menu/",
    "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/timing-bar/",
-   "w": 390,
    "ok": true
   },
   {
@@ -1207,12 +1237,17 @@
    "ok": true
   },
   {
+   "url": "/site/preview/dna/tower-defense/",
+   "w": 1280,
+   "ok": true
+  },
+  {
    "url": "/site/preview/dna/touch-controls/",
    "w": 390,
    "ok": true
   },
   {
-   "url": "/site/preview/dna/tower-defense/",
+   "url": "/site/preview/dna/turn-order-bar/",
    "w": 1280,
    "ok": true
   },
@@ -1222,7 +1257,7 @@
    "ok": true
   },
   {
-   "url": "/site/preview/dna/turn-order-bar/",
+   "url": "/site/preview/dna/upgrade-draft/",
    "w": 1280,
    "ok": true
   },
@@ -1233,17 +1268,7 @@
   },
   {
    "url": "/site/preview/dna/upgrade-draft/",
-   "w": 1280,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/upgrade-draft/",
    "w": 390,
-   "ok": true
-  },
-  {
-   "url": "/site/preview/dna/verlet-cloth/",
-   "w": 1280,
    "ok": true
   },
   {
@@ -1253,6 +1278,11 @@
   },
   {
    "url": "/site/preview/dna/vertical-shooter/",
+   "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/verlet-cloth/",
    "w": 1280,
    "ok": true
   },
@@ -1277,23 +1307,23 @@
    "ok": true
   },
   {
-   "url": "/site/preview/dna/weather-particles/",
-   "w": 1280,
-   "ok": true
-  },
-  {
    "url": "/site/preview/dna/water-surface/",
    "w": 390,
    "ok": true
   },
   {
    "url": "/site/preview/dna/weather-particles/",
-   "w": 390,
+   "w": 1280,
    "ok": true
   },
   {
    "url": "/site/preview/dna/webgl-post/",
    "w": 1280,
+   "ok": true
+  },
+  {
+   "url": "/site/preview/dna/weather-particles/",
+   "w": 390,
    "ok": true
   },
   {
@@ -2185,6 +2215,15 @@
   "/elements/parallax-layers/module/parallax-layers.js": [
    "200"
   ],
+  "/elements/photo-mode/demo/index.html": [
+   "200"
+  ],
+  "/elements/photo-mode/demo/three.min.js": [
+   "200"
+  ],
+  "/elements/photo-mode/module/photo-mode.js": [
+   "200"
+  ],
   "/elements/physics-debris/demo/index.html": [
    "200"
   ],
@@ -2323,6 +2362,15 @@
   "/elements/shop-inventory/module/shop-inventory.js": [
    "200"
   ],
+  "/elements/sky-dome-3d/demo/index.html": [
+   "200"
+  ],
+  "/elements/sky-dome-3d/demo/three.min.js": [
+   "200"
+  ],
+  "/elements/sky-dome-3d/module/sky-dome-3d.js": [
+   "200"
+  ],
   "/elements/springy-ui/demo/index.html": [
    "200"
   ],
@@ -2417,6 +2465,9 @@
    "200"
   ],
   "/elements/squash-stretch/module/squash-stretch.js": [
+   "200"
+  ],
+  "/elements/squish-merge/demo/index.html": [
    "200"
   ],
   "/elements/stamina-rest/demo/index.html": [
@@ -2890,6 +2941,9 @@
   "/site/assets/frames/parallax-layers.webp": [
    "200"
   ],
+  "/site/assets/frames/photo-mode-poster.webp": [
+   "200"
+  ],
   "/site/assets/frames/physics-debris-poster.webp": [
    "200"
   ],
@@ -2980,6 +3034,9 @@
   "/site/assets/frames/shop-inventory.webp": [
    "200"
   ],
+  "/site/assets/frames/sky-dome-3d-poster.webp": [
+   "200"
+  ],
   "/site/assets/frames/springy-ui-poster.webp": [
    "200"
   ],
@@ -3002,6 +3059,9 @@
    "200"
   ],
   "/site/assets/frames/squash-stretch.webp": [
+   "200"
+  ],
+  "/site/assets/frames/squish-merge-poster.webp": [
    "200"
   ],
   "/site/assets/frames/stamina-rest-poster.webp": [
@@ -3113,24 +3173,6 @@
    "200"
   ],
   "/site/assets/frames/world-hud-poster.webp": [
-   "200"
-  ],
-  "/site/assets/hero/card-battle-poster.webp": [
-   "200"
-  ],
-  "/site/assets/hero/card-battle.webp": [
-   "200"
-  ],
-  "/site/assets/hero/damage-pop-poster.webp": [
-   "200"
-  ],
-  "/site/assets/hero/damage-pop.webp": [
-   "200"
-  ],
-  "/site/assets/hero/grapple-swing-poster.webp": [
-   "200"
-  ],
-  "/site/assets/hero/grapple-swing.webp": [
    "200"
   ],
   "/site/assets/hero/kart-racer-3d-poster.webp": [
@@ -3979,6 +4021,18 @@
   "/site/assets/moments/parallax-layers-D.webp": [
    "200"
   ],
+  "/site/assets/moments/photo-mode-A.webp": [
+   "200"
+  ],
+  "/site/assets/moments/photo-mode-B.webp": [
+   "200"
+  ],
+  "/site/assets/moments/photo-mode-C.webp": [
+   "200"
+  ],
+  "/site/assets/moments/photo-mode-D.webp": [
+   "200"
+  ],
   "/site/assets/moments/physics-debris-A.webp": [
    "200"
   ],
@@ -4255,6 +4309,18 @@
   "/site/assets/moments/shop-inventory-D.webp": [
    "200"
   ],
+  "/site/assets/moments/sky-dome-3d-A.webp": [
+   "200"
+  ],
+  "/site/assets/moments/sky-dome-3d-B.webp": [
+   "200"
+  ],
+  "/site/assets/moments/sky-dome-3d-C.webp": [
+   "200"
+  ],
+  "/site/assets/moments/sky-dome-3d-D.webp": [
+   "200"
+  ],
   "/site/assets/moments/springy-ui-A.webp": [
    "200"
   ],
@@ -4313,6 +4379,18 @@
    "200"
   ],
   "/site/assets/moments/squash-stretch-D.webp": [
+   "200"
+  ],
+  "/site/assets/moments/squish-merge-A.webp": [
+   "200"
+  ],
+  "/site/assets/moments/squish-merge-B.webp": [
+   "200"
+  ],
+  "/site/assets/moments/squish-merge-C.webp": [
+   "200"
+  ],
+  "/site/assets/moments/squish-merge-D.webp": [
    "200"
   ],
   "/site/assets/moments/stamina-rest-A.webp": [
@@ -4729,15 +4807,6 @@
   "/site/preview/": [
    "200"
   ],
-  "/site/preview//assets/fonts.css": [
-   "200"
-  ],
-  "/site/preview//assets/fonts/inter-latin.woff2": [
-   "200"
-  ],
-  "/site/preview//assets/fonts/jetbrains-mono-latin.woff2": [
-   "200"
-  ],
   "/site/preview/about/": [
    "200"
   ],
@@ -4748,6 +4817,9 @@
    "200"
   ],
   "/site/preview/assets/fonts/jetbrains-mono-latin.woff2": [
+   "200"
+  ],
+  "/site/preview/assets/fonts/noto-serif-tc-titles.woff2": [
    "200"
   ],
   "/site/preview/assets/q2/art/atelier.png": [
@@ -4883,6 +4955,45 @@
    "200"
   ],
   "/site/preview/assets/q2/stage.js": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/end.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop0.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop1.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop10.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop11.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop2.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop3.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop4.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop5.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop6.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop7.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop8.webp": [
+   "200"
+  ],
+  "/site/preview/assets/q2/stills/stop9.webp": [
    "200"
   ],
   "/site/preview/assets/q2/stills/title.webp": [
@@ -5110,6 +5221,9 @@
   "/site/preview/dna/parallax-layers/": [
    "200"
   ],
+  "/site/preview/dna/photo-mode/": [
+   "200"
+  ],
   "/site/preview/dna/physics-debris/": [
    "200"
   ],
@@ -5179,6 +5293,9 @@
   "/site/preview/dna/shop-inventory/": [
    "200"
   ],
+  "/site/preview/dna/sky-dome-3d/": [
+   "200"
+  ],
   "/site/preview/dna/springy-ui/": [
    "200"
   ],
@@ -5192,6 +5309,9 @@
    "200"
   ],
   "/site/preview/dna/squash-stretch/": [
+   "200"
+  ],
+  "/site/preview/dna/squish-merge/": [
    "200"
   ],
   "/site/preview/dna/stamina-rest/": [
@@ -5318,317 +5438,9 @@
    "200"
   ]
  },
- "visible": [
-  {
-   "page": "/site/preview/elements/",
-   "w": 1280,
-   "frame": "/site/preview/elements/",
-   "hit": "Codex",
-   "ctx": "glish, written for a game your agent has never seen. Paste it into Claude Code, Codex, Cursor or any coding agent.  JS damage-pop.js 56 KB \u00b7 one file \u00b7 no dependenci"
-  },
-  {
-   "page": "/site/preview/elements/",
-   "w": 390,
-   "frame": "/site/preview/elements/",
-   "hit": "Codex",
-   "ctx": "glish, written for a game your agent has never seen. Paste it into Claude Code, Codex, Cursor or any coding agent.  JS damage-pop.js 56 KB \u00b7 one file \u00b7 no dependenci"
-  },
-  {
-   "page": "/site/preview/basket/",
-   "w": 1280,
-   "frame": "/site/preview/basket/",
-   "hit": "judge",
-   "ctx": "ming-bar minigame Add-on Procedural sound effects Add-on Chip music Add-on Beat judge Add-on Adaptive music Add-on One-button rhythm stage Starter game Call-and-resp"
-  },
-  {
-   "page": "/site/preview/start/",
-   "w": 1280,
-   "frame": "/site/preview/start/",
-   "hit": "Codex",
-   "ctx": " need a browser game (one HTML file is enough) and a coding agent: Claude Code, Codex, Cursor or similar.  1 Pick an element  Play a few demos and choose one that fi"
-  },
-  {
-   "page": "/site/preview/start/",
-   "w": 390,
-   "frame": "/site/preview/start/",
-   "hit": "Codex",
-   "ctx": " need a browser game (one HTML file is enough) and a coding agent: Claude Code, Codex, Cursor or similar.  1 Pick an element  Play a few demos and choose one that fi"
-  },
-  {
-   "page": "/site/preview/basket/",
-   "w": 390,
-   "frame": "/site/preview/basket/",
-   "hit": "judge",
-   "ctx": "ming-bar minigame Add-on Procedural sound effects Add-on Chip music Add-on Beat judge Add-on Adaptive music Add-on One-button rhythm stage Starter game Call-and-resp"
-  },
-  {
-   "page": "/site/preview/tests/",
-   "w": 1280,
-   "frame": "/site/preview/tests/",
-   "hit": "judge",
-   "ctx": " effects\t7.8 1 round\t6/6\t 2 rounds  Chip music\t7.6 4 rounds\t6/9\t 2 rounds  Beat judge\t7.7 2 rounds\t6/6\t 1 round  Adaptive music\t7.8 2 rounds\t6/9\t 2 rounds  One-butto"
-  },
-  {
-   "page": "/site/preview/tests/",
-   "w": 390,
-   "frame": "/site/preview/tests/",
-   "hit": "judge",
-   "ctx": " effects\t7.8 1 round\t6/6\t 2 rounds  Chip music\t7.6 4 rounds\t6/9\t 2 rounds  Beat judge\t7.7 2 rounds\t6/6\t 1 round  Adaptive music\t7.8 2 rounds\t6/9\t 2 rounds  One-butto"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 1280,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "Cold test",
-   "ctx": "t that merges several elements into one prompt.  How an element earns its place Cold test. A separate coding agent gets a clean folder: a host game it has never seen, th"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 1280,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "judge",
-   "ctx": "s on each of two hosts and must work at least two times out of three on each. A judge that plays. A different agent opens the result in Playwright and plays it. Does"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 1280,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "critic",
-   "ctx": "e coding agent's own summary of what it did counts for nothing. A strict visual critic. Every demo is scored against commercial indie games, character by character at"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 1280,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "cold test",
-   "ctx": "ame 6 of 6 clean integrations. Starter games went from requirement to option. A cold test without a pinned model and effort is not a measurement.  Story 3: five agents, "
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 1280,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "cold-test",
-   "ctx": "  Story 3: five agents, five pink enemies  A match-3 battle starter has a small cold-test task: add a new enemy. The first five runs all failed identically. Every new en"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 1280,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "critic",
-   "ctx": "rd for word. A wrong sample is not a hint; it is a guaranteed bug.  Story 4: my critic was too nice  Three demos passed the first visual critic with 7.5 to 8.0. Then "
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 1280,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "critic",
-   "ctx": "teed bug.  Story 4: my critic was too nice  Three demos passed the first visual critic with 7.5 to 8.0. Then I actually looked. Cut-out characters with shields floati"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 1280,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "cold-test",
-   "ctx": "ogether), merges the prompts, and drops the module files in one zip. Combos are cold-tested too: damage numbers went into an unseen battle, an unseen tactics game and tw"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 390,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "Cold test",
-   "ctx": "t that merges several elements into one prompt.  How an element earns its place Cold test. A separate coding agent gets a clean folder: a host game it has never seen, th"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 390,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "judge",
-   "ctx": "s on each of two hosts and must work at least two times out of three on each. A judge that plays. A different agent opens the result in Playwright and plays it. Does"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 390,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "critic",
-   "ctx": "e coding agent's own summary of what it did counts for nothing. A strict visual critic. Every demo is scored against commercial indie games, character by character at"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 390,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "cold test",
-   "ctx": "ame 6 of 6 clean integrations. Starter games went from requirement to option. A cold test without a pinned model and effort is not a measurement.  Story 3: five agents, "
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 390,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "cold-test",
-   "ctx": "  Story 3: five agents, five pink enemies  A match-3 battle starter has a small cold-test task: add a new enemy. The first five runs all failed identically. Every new en"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 390,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "critic",
-   "ctx": "rd for word. A wrong sample is not a hint; it is a guaranteed bug.  Story 4: my critic was too nice  Three demos passed the first visual critic with 7.5 to 8.0. Then "
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 390,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "critic",
-   "ctx": "teed bug.  Story 4: my critic was too nice  Three demos passed the first visual critic with 7.5 to 8.0. Then I actually looked. Cut-out characters with shields floati"
-  },
-  {
-   "page": "/site/preview/blog/how-game-dna-works/",
-   "w": 390,
-   "frame": "/site/preview/blog/how-game-dna-works/",
-   "hit": "cold-test",
-   "ctx": "ogether), merges the prompts, and drops the module files in one zip. Combos are cold-tested too: damage numbers went into an unseen battle, an unseen tactics game and tw"
-  },
-  {
-   "page": "/site/preview/dna/beat-judge/",
-   "w": 1280,
-   "frame": "/site/preview/dna/beat-judge/",
-   "hit": "judge",
-   "ctx": "tart Basket EN / \u7e41\u4e2d \u2605 Star on GitHub Play a demo Game DNA / Audio & rhythm Beat judge  A beat judge that rates every press Perfect, Good or Miss, with a calibration "
-  },
-  {
-   "page": "/site/preview/dna/beat-judge/",
-   "w": 1280,
-   "frame": "/site/preview/dna/beat-judge/",
-   "hit": "judge",
-   "ctx": " / \u7e41\u4e2d \u2605 Star on GitHub Play a demo Game DNA / Audio & rhythm Beat judge  A beat judge that rates every press Perfect, Good or Miss, with a calibration for audio lag."
-  },
-  {
-   "page": "/site/preview/dna/beat-judge/",
-   "w": 1280,
-   "frame": "/site/preview/dna/beat-judge/",
-   "hit": "judge",
-   "ctx": "on the beat. Turn sound on Full screen  WHAT IT DOES  A beat clock and an input judge for rhythm actions: every press the game accepts is rated Perfect, Good or Miss"
-  },
-  {
-   "page": "/site/preview/dna/beat-judge/",
-   "w": 1280,
-   "frame": "/site/preview/dna/beat-judge/",
-   "hit": "judge",
-   "ctx": "t. It is written for a game your agent has never seen. Give it the module (beat-judge.js) and its README. Play your game. The prompt ends with checks your agent can "
-  },
-  {
-   "page": "/site/preview/dna/beat-pose/",
-   "w": 1280,
-   "frame": "/elements/beat-pose/demo/index.html",
-   "hit": "judge",
-   "ctx": "to start Autoplay: on Stop the music Fumble a beat (X) BEAT SOURCE Band music + judge Own tempo clock Tempo (own clock) 116 bpm GROOVE Amount 1.00 Squash on the beat"
-  },
-  {
-   "page": "/site/preview/dna/beat-judge/",
-   "w": 390,
-   "frame": "/site/preview/dna/beat-judge/",
-   "hit": "judge",
-   "ctx": "Skip to content Game DNA EN / \u7e41\u4e2d Play a demo Game DNA / Audio & rhythm Beat judge  A beat judge that rates every press Perfect, Good or Miss, with a calibration "
-  },
-  {
-   "page": "/site/preview/dna/beat-judge/",
-   "w": 390,
-   "frame": "/site/preview/dna/beat-judge/",
-   "hit": "judge",
-   "ctx": "ntent Game DNA EN / \u7e41\u4e2d Play a demo Game DNA / Audio & rhythm Beat judge  A beat judge that rates every press Perfect, Good or Miss, with a calibration for audio lag."
-  },
-  {
-   "page": "/site/preview/dna/beat-judge/",
-   "w": 390,
-   "frame": "/site/preview/dna/beat-judge/",
-   "hit": "judge",
-   "ctx": "on the beat. Turn sound on Full screen  WHAT IT DOES  A beat clock and an input judge for rhythm actions: every press the game accepts is rated Perfect, Good or Miss"
-  },
-  {
-   "page": "/site/preview/dna/beat-judge/",
-   "w": 390,
-   "frame": "/site/preview/dna/beat-judge/",
-   "hit": "judge",
-   "ctx": "t. It is written for a game your agent has never seen. Give it the module (beat-judge.js) and its README. Play your game. The prompt ends with checks your agent can "
-  },
-  {
-   "page": "/site/preview/dna/beat-pose/",
-   "w": 390,
-   "frame": "/elements/beat-pose/demo/index.html",
-   "hit": "judge",
-   "ctx": "to start Autoplay: on Stop the music Fumble a beat (X) BEAT SOURCE Band music + judge Own tempo clock Tempo (own clock) 116 bpm GROOVE Amount 1.00 Squash on the beat"
-  },
-  {
-   "page": "/site/preview/dna/normal-maps/",
-   "w": 390,
-   "frame": "/elements/normal-maps/demo/index.html",
-   "hit": "Codex",
-   "ctx": "ame post with its lantern out, so a game can show an inactive lamp) is a single Codex edit of the lamppost. Regenerating means: make your own sprite with the style l"
-  },
-  {
-   "page": "/site/preview/dna/normal-maps/",
-   "w": 1280,
-   "frame": "/elements/normal-maps/demo/index.html",
-   "hit": "Codex",
-   "ctx": "ame post with its lantern out, so a game can show an inactive lamp) is a single Codex edit of the lamppost. Regenerating means: make your own sprite with the style l"
-  },
-  {
-   "page": "/site/preview/dna/rhythm-grade/",
-   "w": 1280,
-   "frame": "/site/preview/dna/rhythm-grade/",
-   "hit": "judge",
-   "ctx": "hing generated. About the art  WHAT IT DOES  A grading layer on top of the beat judge: a fourth tier, Barely, at the outer edge of the Good window.  MADE FOR rhythm "
-  },
-  {
-   "page": "/site/preview/dna/rhythm-grade/",
-   "w": 1280,
-   "frame": "/site/preview/dna/rhythm-grade/",
-   "hit": "judge",
-   "ctx": "ini-games (a graded song with sections) turn-based or action games that already judge an action on the beat (Beat judge) any level, wave or song that should end on a"
-  },
-  {
-   "page": "/site/preview/dna/rhythm-grade/",
-   "w": 1280,
-   "frame": "/site/preview/dna/rhythm-grade/",
-   "hit": "judge",
-   "ctx": "ions) turn-based or action games that already judge an action on the beat (Beat judge) any level, wave or song that should end on a short, readable verdict  Tested: "
-  },
-  {
-   "page": "/site/preview/dna/rhythm-grade/",
-   "w": 390,
-   "frame": "/site/preview/dna/rhythm-grade/",
-   "hit": "judge",
-   "ctx": "hing generated. About the art  WHAT IT DOES  A grading layer on top of the beat judge: a fourth tier, Barely, at the outer edge of the Good window.  MADE FOR rhythm "
-  },
-  {
-   "page": "/site/preview/dna/rhythm-grade/",
-   "w": 390,
-   "frame": "/site/preview/dna/rhythm-grade/",
-   "hit": "judge",
-   "ctx": "ini-games (a graded song with sections) turn-based or action games that already judge an action on the beat (Beat judge) any level, wave or song that should end on a"
-  },
-  {
-   "page": "/site/preview/dna/rhythm-grade/",
-   "w": 390,
-   "frame": "/site/preview/dna/rhythm-grade/",
-   "hit": "judge",
-   "ctx": "ions) turn-based or action games that already judge an action on the beat (Beat judge) any level, wave or song that should end on a short, readable verdict  Tested: "
-  }
- ],
+ "visible": [],
  "external": [],
- "failed": [
-  {
-   "page": "/site/preview/elements/",
-   "w": 1280,
-   "url": "http://127.0.0.1:58681/site/preview/media/promo.mp4",
-   "err": "net::ERR_ABORTED"
-  },
-  {
-   "page": "/site/preview/elements/",
-   "w": 390,
-   "url": "http://127.0.0.1:58681/site/preview/media/promo.mp4",
-   "err": "net::ERR_ABORTED"
-  }
- ],
+ "failed": [],
  "console": [],
  "pageerror": []
 }

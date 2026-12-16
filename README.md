@@ -172,6 +172,27 @@ All of them, by category. Click **play** for the element's page with its live de
 
 </details>
 
+<a href="https://game-dna.pages.dev/site/preview/dna/tactics-grid-3d/"><img src="docs/media/og-tactics-grid-3d.jpg" width="360" alt="3D tactics battlefield on a heightmap grid"></a>
+
+<details><summary><b>3D &amp; 2.5D</b> (12)</summary>
+
+| Element | What it does | Demo |
+|---|---|---|
+| **3D tactics battlefield on a heightmap grid** | A small three.js battlefield of terraced tiles (grass, stone, sand, water) with trees, rocks and ruins. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/tactics-grid-3d/) |
+| **Arcade kart racer (3D)** | A low-poly 3D kart race: a track built from a closed spline (road, kerbs, barriers, ramps, boost pads, start gantry with countdown lamps). *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/kart-racer-3d/) |
+| **Belt depth (beat-'em-up lanes)** | Gives every character in a side-view game a depth z on a walkable floor band, as in classic street brawlers. | [play](https://game-dna.pages.dev/site/preview/dna/belt-depth/) |
+| **Camera director** ✦ | Replaces a hard-follow camera with a directed one: a critically damped spring with a dead zone, eased look-ahead in the facing or moving direction. | [play](https://game-dna.pages.dev/site/preview/dna/camera-director/) |
+| **Painted billboard sprites in a 3D diorama** ✦ | Painted 2D characters stand in a three.js world as camera-facing billboards: yaw-only quads with their feet on the floor or tile top. | [play](https://game-dna.pages.dev/site/preview/dna/billboard-sprites-3d/) |
+| **Raycast dungeon** | A first-person grid dungeon crawler drawn by raycasting: one DDA ray per screen column with the perpendicular distance (no fisheye, no gaps). *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/raycast-dungeon/) |
+| **Sky dome and time of day for a three.js scene** | One call gives an existing three.js scene a sky and a clock: a gradient dome with ground haze, a sun with glow, a moon. | [play](https://game-dna.pages.dev/site/preview/dna/sky-dome-3d/) |
+| **Sprite stacking (pseudo-3D props from pixel slices)** | Turns props (crates, barrels, trees, rocks, houses, wells, stalls, carts, a vehicle, lamps, fences) into pseudo-3D objects made of stacked pixel slices. | [play](https://game-dna.pages.dev/site/preview/dna/sprite-stacking/) |
+| **Third-person 3D character and camera** | A low-poly adventurer on a small 3D island seen from a smooth follow camera: camera-relative movement (keys or touch stick). *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/third-person-3d/) |
+| **Tilting marble maze (3D)** | A 3D board floating in the sky that the player tilts (arrow keys, drag or device tilt) while a glass marble rolls under gravity: walls bounce it. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/marble-maze-3d/) |
+| **Toon outlines and cel shading for a three.js scene** | One call turns an existing three.js scene cel-shaded: every lit material becomes a toon copy with 2-4 light bands, a cool shadow tint. | [play](https://game-dna.pages.dev/site/preview/dna/toon-outlines-3d/) |
+| **Wave-collapse town builder (3D)** | A cosy three.js town builder on a grid: click a cell to raise it (sea, land, a house, more storeys) and wave function collapse resolves every wall, door. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/wfc-town-3d/) |
+
+</details>
+
 <details><summary><b>Generated art</b> (12)</summary>
 
 | Element | What it does | Demo |
@@ -188,26 +209,6 @@ All of them, by category. Click **play** for the element's page with its live de
 | **Portrait set with expressions** ✦ | Painted bust portraits for dialogue, generated once: a neutral base per character and each expression made as an edit of that base with the base as… | [play](https://game-dna.pages.dev/site/preview/dna/painted-portraits/) |
 | **Talking portraits** | Portraits animated by the dialogue: a typewriter that owns the line (or follows the game's own). | [play](https://game-dna.pages.dev/site/preview/dna/talking-portraits/) |
 | **UI frames & icon sheet** ✦ | A generated, style-locked UI kit (nine-slice window and small frames, a selection frame, an item slot, a pointer and a 24-icon sheet). | [play](https://game-dna.pages.dev/site/preview/dna/painted-ui/) |
-
-</details>
-
-<a href="https://game-dna.pages.dev/site/preview/dna/tactics-grid-3d/"><img src="docs/media/og-tactics-grid-3d.jpg" width="360" alt="3D tactics battlefield on a heightmap grid"></a>
-
-<details><summary><b>3D &amp; 2.5D</b> (11)</summary>
-
-| Element | What it does | Demo |
-|---|---|---|
-| **3D tactics battlefield on a heightmap grid** | A small three.js battlefield of terraced tiles (grass, stone, sand, water) with trees, rocks and ruins. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/tactics-grid-3d/) |
-| **Arcade kart racer (3D)** | A low-poly 3D kart race: a track built from a closed spline (road, kerbs, barriers, ramps, boost pads, start gantry with countdown lamps). *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/kart-racer-3d/) |
-| **Belt depth (beat-'em-up lanes)** | Gives every character in a side-view game a depth z on a walkable floor band, as in classic street brawlers. | [play](https://game-dna.pages.dev/site/preview/dna/belt-depth/) |
-| **Camera director** ✦ | Replaces a hard-follow camera with a directed one: a critically damped spring with a dead zone, eased look-ahead in the facing or moving direction. | [play](https://game-dna.pages.dev/site/preview/dna/camera-director/) |
-| **Painted billboard sprites in a 3D diorama** ✦ | Painted 2D characters stand in a three.js world as camera-facing billboards: yaw-only quads with their feet on the floor or tile top. | [play](https://game-dna.pages.dev/site/preview/dna/billboard-sprites-3d/) |
-| **Raycast dungeon** | A first-person grid dungeon crawler drawn by raycasting: one DDA ray per screen column with the perpendicular distance (no fisheye, no gaps). *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/raycast-dungeon/) |
-| **Sprite stacking (pseudo-3D props from pixel slices)** | Turns props (crates, barrels, trees, rocks, houses, wells, stalls, carts, a vehicle, lamps, fences) into pseudo-3D objects made of stacked pixel slices. | [play](https://game-dna.pages.dev/site/preview/dna/sprite-stacking/) |
-| **Third-person 3D character and camera** | A low-poly adventurer on a small 3D island seen from a smooth follow camera: camera-relative movement (keys or touch stick). *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/third-person-3d/) |
-| **Tilting marble maze (3D)** | A 3D board floating in the sky that the player tilts (arrow keys, drag or device tilt) while a glass marble rolls under gravity: walls bounce it. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/marble-maze-3d/) |
-| **Toon outlines and cel shading for a three.js scene** | One call turns an existing three.js scene cel-shaded: every lit material becomes a toon copy with 2-4 light bands, a cool shadow tint. | [play](https://game-dna.pages.dev/site/preview/dna/toon-outlines-3d/) |
-| **Wave-collapse town builder (3D)** | A cosy three.js town builder on a grid: click a cell to raise it (sea, land, a house, more storeys) and wave function collapse resolves every wall, door. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/wfc-town-3d/) |
 
 </details>
 
@@ -258,16 +259,30 @@ All of them, by category. Click **play** for the element's page with its live de
 
 </details>
 
-<details><summary><b>Foundations</b> (6)</summary>
+<details><summary><b>Foundations</b> (7)</summary>
 
 | Element | What it does | Demo |
 |---|---|---|
 | **Multi-layer parallax backdrop** | A flat single background becomes 3-6 generated, original pixel-art layers (dithered sky, clouds or a cave ceiling, far range, back range, a tree / cliff /… | [play](https://game-dna.pages.dev/site/preview/dna/parallax-layers/) |
 | **Native resolution + integer scaling** | A game that stretches its small canvas with CSS (blurry, uneven pixels) becomes pixel-perfect: the canvas keeps drawing at its native size. | [play](https://game-dna.pages.dev/site/preview/dna/pixel-scaler/) |
+| **Photo mode & attract ride** ✦ | One key (or a camera button on touch) stops the world and opens a photo screen: move and zoom the view, hide the HUD. | [play](https://game-dna.pages.dev/site/preview/dna/photo-mode/) |
 | **Save & load slots** | A save/load screen with three slots (plus an autosave slot): each shows a tiny thumbnail point-sampled from the game's own screen at native resolution. | [play](https://game-dna.pages.dev/site/preview/dna/save-slots/) |
 | **Seeded replay & ghost** | Records every run as its seed plus the player's raw input on each fixed step, and plays it back through the game's own step function to the identical end… | [play](https://game-dna.pages.dev/site/preview/dna/seeded-replay/) |
 | **Touch controls with edge-latched input** | A pixel-style D-pad or virtual stick with A/B buttons and a START pill appears on phones, below the game canvas. | [play](https://game-dna.pages.dev/site/preview/dna/touch-controls/) |
 | **WebGL post-process pipeline** | The game keeps drawing on its own 2D canvas; each frame that canvas becomes a texture on a WebGL layer laid exactly over it. | [play](https://game-dna.pages.dev/site/preview/dna/webgl-post/) |
+
+</details>
+
+<details><summary><b>Instant mini-games</b> (6)</summary>
+
+| Element | What it does | Demo |
+|---|---|---|
+| **Falling-item sort** | A one-screen sorting mini-game you understand in seconds: items fall in lanes toward 2-4 bins, swipe or tap to send each into the right bin. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/drop-sort/) |
+| **Instant-play shell** | Turns any small game into a short instant-play session without touching its rules: a frame around the canvas (portrait first, landscape side panels). | [play](https://game-dna.pages.dev/site/preview/dna/ad-shell/) |
+| **Number climb tower** | A cut-away toy cabinet of floors where every cubby holds a foe or a pick-up with a power number and the hero has his own: drag him into a cubby. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/power-tower/) |
+| **Pick a door** ✦ | An instant mini-game you can put between two scenes of any game: two or three doors stand in a lantern-lit stone hall. | [play](https://game-dna.pages.dev/site/preview/dna/pick-door/) |
+| **Pull-the-pin rescue** | A cut-away tower of chambers where brass pins hold back sand, water, lava, sunstones and bramble imps: tap a pin and it slides out. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/pin-rescue/) |
+| **Squish merge** | Drop soft, glowing creatures into a hanging glass bell: two of a kind that touch merge into the next, bigger kind; they squash, bulge and fill the gaps. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/squish-merge/) |
 
 </details>
 
@@ -280,18 +295,6 @@ All of them, by category. Click **play** for the element's page with its live de
 | **Scripted cutscenes** | A small script plays a scene in the game's own world: characters walk to points with real walk frames that advance with the distance they cover and always… | [play](https://game-dna.pages.dev/site/preview/dna/scripted-cutscenes/) |
 | **Typewriter dialogue box** | Story text in a framed box at the bottom (or top) of the screen: each line types out letter by letter with small pauses at punctuation. | [play](https://game-dna.pages.dev/site/preview/dna/dialogue-box/) |
 | **World-space bark bubbles** ✦ | Short lines in speech bubbles above characters, in the world, while the game keeps running: guards shout "Halt!" in a yellow alarm bubble when they spot you. | [play](https://game-dna.pages.dev/site/preview/dna/bark-bubbles/) |
-
-</details>
-
-<details><summary><b>Instant mini-games</b> (5)</summary>
-
-| Element | What it does | Demo |
-|---|---|---|
-| **Falling-item sort** | A one-screen sorting mini-game you understand in seconds: items fall in lanes toward 2-4 bins, swipe or tap to send each into the right bin. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/drop-sort/) |
-| **Instant-play shell** | Turns any small game into a short instant-play session without touching its rules: a frame around the canvas (portrait first, landscape side panels). | [play](https://game-dna.pages.dev/site/preview/dna/ad-shell/) |
-| **Number climb tower** | A cut-away toy cabinet of floors where every cubby holds a foe or a pick-up with a power number and the hero has his own: drag him into a cubby. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/power-tower/) |
-| **Pick a door** ✦ | An instant mini-game you can put between two scenes of any game: two or three doors stand in a lantern-lit stone hall. | [play](https://game-dna.pages.dev/site/preview/dna/pick-door/) |
-| **Pull-the-pin rescue** | A cut-away tower of chambers where brass pins hold back sand, water, lava, sunstones and bramble imps: tap a pin and it slides out. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/pin-rescue/) |
 
 </details>
 

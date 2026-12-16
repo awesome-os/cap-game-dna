@@ -1412,6 +1412,21 @@
    }
   },
   {
+   "id": "photo-mode",
+   "name": "Photo mode & attract ride",
+   "description": "One key (or a camera button on touch) stops the world and opens a photo screen: move and zoom the view, hide the HUD, choose a frame (free, 1:1, 4:5, 16:9) and a look (warm, cool, mono, vignette), add a caption and save a PNG. 2D games either hand over their world drawing (sharp, HUD-free, roams the level) or get a frozen copy of the last frame that always keeps clear of the HUD; three.js games get a free camera (orbit, dolly, roll, lens) and their own camera back exactly. Left idle on a waiting screen, an attract ride films the level until any input. Off under ?auto=1, and freeze=1.",
+   "line": "One key (or a camera button on touch) stops the world and opens a photo screen: move and zoom the view, hide the HUD.",
+   "category": "Foundations",
+   "kind": "add-on",
+   "aiArt": true,
+   "paths": {
+    "page": "site/preview/dna/photo-mode/",
+    "prompt": "site/preview/dna/photo-mode/prompt.md",
+    "module": "elements/photo-mode/module/photo-mode.js",
+    "demo": "elements/photo-mode/demo/index.html"
+   }
+  },
+  {
    "id": "dynamic-lights",
    "name": "Dynamic 2D lights & soft shadows",
    "description": "Point lights and spotlights with soft falloff, colour and deterministic flicker; lights that ride on actors (a torch on the hero, glowing projectiles) and short flashes on impacts; walls and obstacles the game supplies (a solid-tile callback or rects) cast soft real-time shadows with a penumbra. A light map is built every frame and composited in an WebGL post-process pipeline WebGL pass, so the HUD stays unlit. Without WebGL, or with ?webgl=0 / ?lights=0, the game looks exactly as before.",
@@ -1802,6 +1817,21 @@
    }
   },
   {
+   "id": "sky-dome-3d",
+   "name": "Sky dome and time of day for a three.js scene",
+   "description": "One call gives an existing three.js scene a sky and a clock: a gradient dome with ground haze, a sun with glow, a moon, stars that fade in at night and one layer of soft drifting clouds lit from the sun side; four presets (dawn, noon, dusk, night) and setTime(hours) blend smoothly, and the game's own directional light, ambient light, fog and clear colour follow the sky (far objects fade into the sky that is behind them), so the mood of the whole scene changes with the hour.",
+   "line": "One call gives an existing three.js scene a sky and a clock: a gradient dome with ground haze, a sun with glow, a moon.",
+   "category": "3D & 2.5D",
+   "kind": "add-on",
+   "aiArt": false,
+   "paths": {
+    "page": "site/preview/dna/sky-dome-3d/",
+    "prompt": "site/preview/dna/sky-dome-3d/prompt.md",
+    "module": "elements/sky-dome-3d/module/sky-dome-3d.js",
+    "demo": "elements/sky-dome-3d/demo/index.html"
+   }
+  },
+  {
    "id": "ad-shell",
    "name": "Instant-play shell",
    "description": "Turns any small game into a short instant-play session without touching its rules: a frame around the canvas (portrait first, landscape side panels), a short themed pre-roll, a tutorial hand on the core action within 5 s, an idle hint 3 s after the last input, an optional fail-first attract demo (the game's autoplayer loses once in a funny way, then wins), a session timer with tries left, an \"Oops!\" banner with instant retry, and an end card with ONE button. It follows its game page: starts only once the game is ready and the game is in view, pauses the game when hidden, opens the end-card link through the game and never on the session's first tap; no close button of its own. Config is data with a checker; a size report holds the single file under 5 MB.",
@@ -1874,6 +1904,21 @@
     "prompt": "site/preview/dna/power-tower/prompt.md",
     "module": "elements/power-tower/module/power-tower.js",
     "demo": "elements/power-tower/demo/index.html"
+   }
+  },
+  {
+   "id": "squish-merge",
+   "name": "Squish merge",
+   "description": "Drop soft, glowing creatures into a hanging glass bell: two of a kind that touch merge into the next, bigger kind; they squash, bulge and fill the gaps; the round ends when the pile stays above the tide line. The soft body is the core and ships as a module: a ring of points held by distance, bend and pressure (area) constraints and a pull to its rest shape, in fixed 120 Hz steps, deterministic at any frame rate, with a convex vessel nothing can tunnel through. Three softness settings (firm, soft, runny) change how it plays, plus a limited stir. Tiers, vessel and softness are data, proven headless in node.",
+   "line": "Drop soft, glowing creatures into a hanging glass bell: two of a kind that touch merge into the next, bigger kind; they squash, bulge and fill the gaps.",
+   "category": "Instant mini-games",
+   "kind": "system",
+   "aiArt": false,
+   "paths": {
+    "page": "site/preview/dna/squish-merge/",
+    "prompt": "site/preview/dna/squish-merge/prompt.md",
+    "module": "elements/squish-merge/module/squish-merge.js",
+    "demo": "elements/squish-merge/demo/index.html"
    }
   }
  ]

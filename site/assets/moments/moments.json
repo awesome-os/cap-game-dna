@@ -2875,6 +2875,46 @@
    "h": 360
   }
  ],
+ "photo-mode": [
+  {
+   "t": 3600,
+   "params": [],
+   "state": "Photo screen open: the world stopped, the view zoomed in on the campfire, no HUD in the picture.",
+   "query": "t=3600&freeze=1",
+   "img": "photo-mode-A.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "t": 9400,
+   "params": [],
+   "state": "The whole view with a vignette and a caption, at the far end of the level the game camera never shows.",
+   "query": "t=9400&freeze=1",
+   "img": "photo-mode-B.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "t": 17000,
+   "params": [],
+   "state": "Left idle on the title: the attract ride films the level until any key.",
+   "query": "t=17000&freeze=1",
+   "img": "photo-mode-C.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "t": 6400,
+   "params": [
+    "tab=3d"
+   ],
+   "state": "The three.js scene: a free camera with a rolled horizon, a long lens, the 1:1 frame and the warm look.",
+   "query": "t=6400&freeze=1&tab=3d",
+   "img": "photo-mode-D.webp",
+   "w": 640,
+   "h": 360
+  }
+ ],
  "physics-debris": [
   {
    "t": 860,
@@ -3797,6 +3837,52 @@
    "h": 400
   }
  ],
+ "sky-dome-3d": [
+  {
+   "t": 1500,
+   "params": [
+    "preset=noon"
+   ],
+   "state": "Noon: a blue gradient, white clouds with a lit and a shaded side, short shadows, the lake in the colour of the sky.",
+   "query": "t=1500&freeze=1&preset=noon",
+   "img": "sky-dome-3d-A.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "t": 1500,
+   "params": [
+    "time=8.3"
+   ],
+   "state": "Morning: the sun disc with its halo above the mill ridge, shadows pointing away from it.",
+   "query": "t=1500&freeze=1&time=8.3",
+   "img": "sky-dome-3d-B.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "t": 1500,
+   "params": [
+    "preset=dusk"
+   ],
+   "state": "Dusk: the sun on the horizon behind the beacon crag, an orange glow, a purple zenith, warm dim light.",
+   "query": "t=1500&freeze=1&preset=dusk",
+   "img": "sky-dome-3d-C.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "t": 1500,
+   "params": [
+    "preset=night"
+   ],
+   "state": "Night: the moon, stars and moonlit clouds, blue ambient light, lamps and windows on.",
+   "query": "t=1500&freeze=1&preset=night",
+   "img": "sky-dome-3d-D.webp",
+   "w": 640,
+   "h": 360
+  }
+ ],
  "springy-ui": [
   {
    "t": 620,
@@ -3989,6 +4075,50 @@
    "img": "squash-stretch-D.webp",
    "w": 640,
    "h": 280
+  }
+ ],
+ "squish-merge": [
+  {
+   "t": 9000,
+   "params": [],
+   "state": "An early pile: a creature hangs from the dropper and the guide dots reach down to the pile.",
+   "query": "t=9000&freeze=1",
+   "img": "squish-merge-A.webp",
+   "page": "starter",
+   "w": 185,
+   "h": 400
+  },
+  {
+   "t": 56520,
+   "params": [],
+   "state": "A chain of merges ends in the first Deep King: the ring, sparkles and a +8000 x5 pop.",
+   "query": "t=56520&freeze=1",
+   "img": "squish-merge-B.webp",
+   "page": "starter",
+   "w": 185,
+   "h": 400
+  },
+  {
+   "t": 30000,
+   "params": [
+    "soft=runny"
+   ],
+   "state": "The same game set to runny: slumped creatures fill the curve of the bowl.",
+   "query": "t=30000&freeze=1&soft=runny",
+   "img": "squish-merge-C.webp",
+   "page": "starter",
+   "w": 185,
+   "h": 400
+  },
+  {
+   "t": 79300,
+   "params": [],
+   "state": "The tide line turns red and the SPILLING meter fills while the pile stays above it.",
+   "query": "t=79300&freeze=1",
+   "img": "squish-merge-D.webp",
+   "page": "starter",
+   "w": 185,
+   "h": 400
   }
  ],
  "stamina-rest": [

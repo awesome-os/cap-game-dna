@@ -43,10 +43,10 @@
   }
  },
  "elements": {
-  "count": 125,
-  "withFile": 125,
-  "fieldsNeeded": 875,
-  "fieldsTranslated": 875,
+  "count": 128,
+  "withFile": 128,
+  "fieldsNeeded": 896,
+  "fieldsTranslated": 896,
   "perElement": {
    "active-time-battle": {
     "needed": 7,
@@ -518,6 +518,11 @@
     "translated": 7,
     "missing": []
    },
+   "photo-mode": {
+    "needed": 7,
+    "translated": 7,
+    "missing": []
+   },
    "dynamic-lights": {
     "needed": 7,
     "translated": 7,
@@ -648,6 +653,11 @@
     "translated": 7,
     "missing": []
    },
+   "sky-dome-3d": {
+    "needed": 7,
+    "translated": 7,
+    "missing": []
+   },
    "ad-shell": {
     "needed": 7,
     "translated": 7,
@@ -669,6 +679,11 @@
     "missing": []
    },
    "power-tower": {
+    "needed": 7,
+    "translated": 7,
+    "missing": []
+   },
+   "squish-merge": {
     "needed": 7,
     "translated": 7,
     "missing": []

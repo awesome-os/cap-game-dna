@@ -1,6 +1,0 @@
-{
-  "note": "One playable ad per drop-sort skin. Brands are invented (the skins' own data); CTA URLs are placeholders until the business side gives real ones.",
-  "market": { "title": "Market Morning - playable ad", "cta": { "label": "Play the full game", "url": "https://example.com/market-morning" } },
-  "juice": { "title": "Pipfizz Juice Stand - playable ad", "cta": { "label": "Find a Pipfizz stand", "url": "https://example.com/pipfizz" } },
-  "recycle": { "title": "Loopkin Recycling Drive - playable ad", "cta": { "label": "Join the recycling drive", "url": "https://example.com/loopkin" } }
-}

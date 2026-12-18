@@ -1,9 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>quest2 stage dev</title>
-<style>html,body{margin:0;height:100%;background:#05060f;overflow:hidden}#st{position:fixed;inset:0;overflow:hidden}canvas{display:block;image-rendering:pixelated}</style>
-<div id="st"><canvas id="c"></canvas></div>
-<script src="stage.js"></script>
-<script>
-var q=new URLSearchParams(location.search),P=+(q.get('p')||0);
-fetch('art/art.json').then(r=>r.json()).then(meta=>{window.S=Q2Stage.start({canvas:document.getElementById('c'),art:'art/',meta:meta,mods:'../../../elements/',progress:()=>P,manual:q.has('manual'),onReady:a=>{window.__ready=true}});});
-addEventListener('wheel',e=>{P=Math.max(0,Math.min(4.6,P+e.deltaY/900))});addEventListener('resize',()=>S.resize());
-</script>

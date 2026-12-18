@@ -1,1 +1,0 @@
-{ "expect": "firstPrompt", "params": { "prerollMs": 2500, "handMs": 4000 }, "cta": { "label": "Order your cake", "url": "https://example.com/x" } }

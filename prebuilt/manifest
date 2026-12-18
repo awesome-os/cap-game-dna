@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/cap-game-dna (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t9b4dbca6.df6ccb62.c3d2e325.0
+abi=9b4dbca6
+signature=df6ccb62
+impl=c3d2e325
+version=0.0.0-t9b4dbca6.df6ccb62.c3d2e325.0
+release=https://github.com/awesome-os/cap-game-dna/releases/download/v0.0.0-t9b4dbca6.df6ccb62.c3d2e325.0
+source_commit=762fe937779bb42e443b703b79235d2b029769ff
+win32_x86_64=6205919389c2fd04f4389e1a38dfb2fd695c2e23fe67dcbbc28fc523d0a2d753
+linux_x86_64=6205919389c2fd04f4389e1a38dfb2fd695c2e23fe67dcbbc28fc523d0a2d753
+linux_aarch64=6205919389c2fd04f4389e1a38dfb2fd695c2e23fe67dcbbc28fc523d0a2d753
+darwin_arm64=6205919389c2fd04f4389e1a38dfb2fd695c2e23fe67dcbbc28fc523d0a2d753

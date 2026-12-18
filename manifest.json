@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.cap-game-dna",
+  "name": "Awesome-OS Game DNA Capability",
+  "version": "0.0.0-t9b4dbca6.df6ccb62.c3d2e325.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Clean zero-dependency TypeScript capability and interactive Markdown notebook lab for 128 composable Game DNA mechanics (forked from lucemia/game-dna and powered by awesome-os/cap-notebook).",
+  "kinds": [
+    "service"
+  ],
+  "isolation": "section",
+  "osCaps": [
+    "PROACTOR_NATIVE_IO"
+  ],
+  "provides": [
+    "gamedna.list",
+    "gamedna.get",
+    "gamedna.categories",
+    "gamedna.composeBasket",
+    "gamedna.notebook",
+    "gamedna.renderPortal"
+  ],
+  "requires": [
+    "io.github.awesome-os.cap-notebook"
+  ],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts"
+  },
+  "prebuilt": "prebuilt/manifest",
+  "triplet": {
+    "abi": "9b4dbca6",
+    "signature": "df6ccb62",
+    "impl": "c3d2e325"
+  }
+}

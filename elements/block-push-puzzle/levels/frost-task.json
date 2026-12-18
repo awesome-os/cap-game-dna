@@ -1,6 +1,0 @@
-{
- "format": "gamedna-blockpush/1",
- "note": "The starter + task reference vault (starter/README.md): the ice tile as data (its look is code in the README; the checker needs only its rules).",
- "tiles": { "ice": { "name": "Ice", "ch": "~", "slide": true } },
- "levels": [ { "id": "9", "name": "Frost Hall", "map": ["#########", "#.  ~~ .#", "# $~~~~ #", "#@ ~##~ #", "# $~~~~ #", "#   ~~  #", "#########"], "min": 13, "solution": "drrdruuulldlu" } ]
-}

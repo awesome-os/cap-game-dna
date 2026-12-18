@@ -1,1 +1,0 @@
-{ "expect": "firstTap", "params": { "openOnFirstTap": true, "storeOnFirstTap": true }, "cta": { "label": "Order your cake", "url": "https://example.com/x" } }

@@ -1,1 +1,0 @@
-{ "expect": "close", "useCustomClose": true, "params": {}, "cta": { "label": "Order your cake", "url": "https://example.com/x" } }

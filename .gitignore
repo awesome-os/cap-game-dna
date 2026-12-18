@@ -1,3 +1,5 @@
-.DS_Store
+dist/
+.awesome-oci/
+.buildchain/
 node_modules/
-site/preview/internal/
+*.log

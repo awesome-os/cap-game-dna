@@ -1,7 +1,0 @@
-{
- "_about": "Extra groove styles for GameDNA_BeatPose.create({styles}). Each number scales the global param of the same name (0..2); ant and decay are shares of a beat (anticipation window, squash release). Check: node elements/beat-pose/checks/style-check.mjs",
- "stomp": { "squash": 1.05, "stretch": 0.5, "lean": 0.8, "hop": 0, "sway": 0, "float": 0, "pulse": 0, "decay": 0.14 },
- "shimmy": { "squash": 0.4, "stretch": 0.3, "lean": 0, "hop": 0, "sway": 1.6, "float": 0, "pulse": 0, "ant": 0.3 },
- "skip": { "squash": 0.9, "stretch": 0.9, "lean": 0.2, "hop": 1.6, "sway": 0, "float": 0, "pulse": 0, "ant": 0.3 },
- "glow": { "squash": 0, "stretch": 0, "lean": 0, "hop": 0, "sway": 0, "float": 0, "pulse": 1.5, "decay": 0.3 }
-}

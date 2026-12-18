@@ -1,0 +1,16 @@
+{
+  "name": "@awesome-os/cap-game-dna",
+  "version": "0.0.0-t9b4dbca6.df6ccb62.c3d2e325.0",
+  "type": "module",
+  "description": "Awesome-OS Game DNA — 128 Composable Game Mechanics & Interactive Notebook Lab Capability",
+  "exports": {
+    ".": "./src/index.mts",
+    "./capability": "./src/capability.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/game-dna.test.mts",
+    "build:prebuilt": "node scripts/build-prebuilt.mts --pack",
+    "build:pages": "node scripts/build-pages.mts"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,7 +1,0 @@
-# Original, no resemblance to any existing game, film or franchise character, no text, no logo, no watermark. (Expression phrases for the edit template; each prompt also ends with the STYLE LOCK.)
-blink|eyes fully closed in a natural, relaxed blink (upper lids down, lashes resting), with the same calm closed mouth and relaxed brows as the reference
-happy|a warm, open smile showing a little of the upper teeth, cheeks lifted, eyes slightly narrowed with gentle smile lines
-angry|angry: brows drawn down hard and together, eyes narrowed and fierce, nostrils slightly flared, jaw set, lips pressed into a hard line
-sad|sad: inner ends of the brows raised and drawn together, eyelids lowered, gaze cast slightly down, mouth corners turned down
-surprised|surprised: brows raised high, eyes wide open showing white around the irises, mouth dropped open in a small round shape
-determined|determined and thoughtful: brows slightly lowered and focused, steady narrowed gaze, lips closed in a small firm line, chin slightly raised

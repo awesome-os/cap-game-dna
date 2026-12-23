@@ -256,7 +256,8 @@ export function renderGameDnaPortalHtml(
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #070d19; color: #e2e8f0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
-  body { display: grid; grid-template-columns: 300px 1fr; overflow: hidden; }
+  body { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto 1fr; overflow: hidden; }
+  awesome-os-nav { grid-column: 1 / -1; }
   aside {
     background: rgba(11, 19, 36, 0.94);
     backdrop-filter: blur(16px);
@@ -384,13 +385,14 @@ export function renderGameDnaPortalHtml(
     overflow-x: auto;
   }
   @media (max-width: 820px) {
-    body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; overflow: auto; }
+    body { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; overflow: auto; }
     aside { border-right: 0; border-bottom: 1px solid #1e293b; }
     main { padding: 20px; }
   }
 </style>
 </head>
 <body>
+<awesome-os-nav active="play" src="https://awesome-os.github.io/nav.json"></awesome-os-nav>
 <aside>
   <div>
     <div class="brand">${title}</div>
@@ -620,6 +622,7 @@ function openNotebook(nb) {
 
 renderNav();
 </script>
+<script src="https://awesome-os.github.io/nav.js" defer></script>
 </body>
 </html>
 `;
